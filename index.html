@@ -203,6 +203,39 @@ h1,h2,h3,p{margin:0}
 .foot-bottom{width:100%;margin-top:40px;padding-top:24px;border-top:1px solid #222224;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8f897f}
 
 /* cart */
+.ck-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+@media (max-width:860px){.ck-grid{grid-template-columns:1fr}}
+.ck-form{display:flex;flex-direction:column;gap:36px}
+.ck-form fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ck-form legend{padding:0;margin-bottom:6px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30px}
+.ck-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.ck-row{grid-template-columns:1fr}}
+.ck-f{display:flex;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5f5a52}
+.ck-f input,.ck-f select,.ck-f textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid #cfc7b9;border-radius:6px;background:#fbf9f4;color:#121212;font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
+.ck-f textarea{min-height:84px;resize:vertical;line-height:1.5}
+.ck-f input:focus,.ck-f select:focus,.ck-f textarea:focus{outline:2px solid #c9a467;outline-offset:1px;border-color:#8f6524}
+.ck-f .ck-err{font-size:13px;letter-spacing:0;text-transform:none;color:#a3212f}
+.ck-f.bad input,.ck-f.bad textarea{border-color:#a3212f}
+.ck-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.ck-opts{grid-template-columns:1fr}}
+.ck-opt{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 18px 50px;border:1px solid #cfc7b9;border-radius:8px;background:#fbf9f4;cursor:pointer;font-size:14px;line-height:1.5;color:#5f5a52}
+.ck-opt b{font-weight:500;font-size:16px;color:#121212}
+.ck-opt input{position:absolute;left:18px;top:21px;width:18px;height:18px;margin:0;accent-color:#121212}
+.ck-opt:has(input:checked){border-color:#121212;box-shadow:inset 0 0 0 1px #121212;background:#fff}
+.ck-check{display:flex;align-items:center;gap:10px;font-size:14px;color:#5f5a52;cursor:pointer}
+.ck-check input{width:18px;height:18px;accent-color:#121212}
+.ck-sum{position:sticky;top:24px;background:#fbf9f4;border:1px solid #ddd6ca;border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.ck-it{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;font-size:14px}
+.ck-it img{width:44px;height:56px;object-fit:contain;mix-blend-mode:multiply}
+.ck-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#5f5a52;border-top:1px solid #ddd6ca;padding-top:14px}
+.ck-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ck-total .serif{font-size:40px}
+.ck-msg{padding:14px 16px;border-radius:6px;background:#f6e1dc;color:#7a1a26;font-size:14px;line-height:1.5}
+.ck-done{max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.ck-code{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,8vw,72px);letter-spacing:.04em;line-height:1}
+.ck-pay{width:100%;border:1px solid #ddd6ca;border-radius:10px;background:#fbf9f4;padding:28px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ck-qr{width:min(260px,70vw);height:auto;border-radius:8px;background:#fff;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.ck-steps{text-align:left;margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3d3933}
 #cartbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:20}
 .cart-in{max-width:1192px;margin:0 auto;background:#121212;color:#f3f0ea;border-radius:16px;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:up .6s cubic-bezier(.2,.7,.2,1) both}
 .cart-txt{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -217,6 +250,10 @@ h1,h2,h3,p{margin:0}
 <main id="app"><noscript><p style="padding:48px 24px">Activa JavaScript para ver la tienda de Scentive.</p></noscript></main>
 <footer class="site-footer" id="footer"></footer>
 <div id="cartbar" aria-live="polite"></div>
+<form name="pedido" data-netlify="true" netlify-honeypot="empresa" hidden>
+  <input name="codigo"><input name="nombre"><input name="whatsapp"><input name="entrega"><input name="zona"><textarea name="direccion"></textarea>
+  <input name="pago"><textarea name="productos"></textarea><textarea name="items"></textarea><input name="total"><textarea name="notas"></textarea><input name="idioma"><input name="fecha"><input name="empresa">
+</form>
 
 <script src="datos.js"></script>
 <script>
@@ -232,6 +269,8 @@ h1,h2,h3,p{margin:0}
 'use strict';
 var WA_NUM = '50764757253';
 var IG_DM = 'https://ig.me/m/scentive.pty';
+/* Yappy: the QR the customer scans and the name they see when paying */
+var YAPPY = { qr: 'img/yappy-qr.png', nombre: 'Santiago Sanmartin', numero: '6330-1308' };
 var IG = 'https://www.instagram.com/scentive.pty/';
 var EXTRA = 0.5;
 
@@ -353,7 +392,7 @@ function nav(page) {
     '<img class="l-light" src="img/scentive-negro.webp" alt="Scentive"><img class="l-dark" src="img/scentive-oro.webp" alt="Scentive"></a>' +
     '<nav class="nav-links" aria-label="' + tr('Principal', 'Main') + '">' +
     items.map(function (n) { return '<a href="' + n[2] + '" data-nav="' + n[0] + '"' + (n[0] === act ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
-    '<a class="nav-cta"' + ext(IG_DM) + '>' + tr('Pedir por DM', 'Order via DM') + '</a>' +
+    '<a class="nav-cta" href="#/checkout" data-nav="checkout">' + navCartLabel(cartItems()) + '</a>' +
     '<span class="lang" role="group" aria-label="' + tr('Idioma', 'Language') + '">' +
       '<button type="button" data-act="lang" data-v="es"' + (L === 'es' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' lang="es">ES</button>' +
       '<button type="button" data-act="lang" data-v="en"' + (L === 'en' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' lang="en">EN</button></span>' +
@@ -518,7 +557,7 @@ function pinfo(p) {
       '<button type="button" class="pill" aria-pressed="true">5 ml · ' + fmt(p.price) + '</button><button type="button" class="pill off" disabled>10 ml · ' + tr('Próximamente', 'Coming soon') + '</button></div></div>' +
     '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><div class="qty"><button type="button" data-act="dec" aria-label="' + tr('Quitar uno', 'Remove one') + '">−</button><span aria-live="polite">' + S.qty + '</span><button type="button" data-act="inc" aria-label="' + tr('Añadir uno', 'Add one') + '">+</button></div>' +
       '<button type="button" class="btn btn-ink" data-act="add" style="flex:1 1 240px">' + tr('Añadir al pedido · ', 'Add to order · ') + fmt(unit * S.qty) + '</button></div>' +
-    '<p class="small">' + tr('Envío no incluido: se paga aparte según tu zona. Pagas con Yappy, efectivo o transferencia bancaria.', 'Shipping not included: paid separately depending on your area. Pay with Yappy, cash or bank transfer.') + '</p>' +
+    '<p class="small">' + tr('Envío no incluido: se paga aparte según tu zona. Pagas con Yappy al hacer el pedido, o en efectivo al recibir.', 'Shipping not included: paid separately depending on your area. Pay with Yappy when you order, or cash on delivery.') + '</p>' +
     (S.added ? '<p class="up" role="status" style="font-size:14px">' + tr('Añadido a tu pedido. Puedes seguir eligiendo o enviarlo desde la barra de abajo.', 'Added to your order. Keep browsing or send it from the bar below.') + '</p>' : '')) +
     '<a' + ext(wa(tr('Hola Scentive, tengo una pregunta sobre el decant de ', 'Hi Scentive, I have a question about the decant of ') + p.name + '.')) + ' style="align-self:flex-start;font-size:13px;padding:12px 0;text-underline-offset:5px">' + tr('¿Dudas? Pregúntanos por WhatsApp', 'Questions? Ask us on WhatsApp') + '</a>';
 }
@@ -549,7 +588,7 @@ function addToCart() {
 function cartItems() {
   return Object.keys(S.cart).filter(function (k) { return S.cart[k] > 0 && live(byId(k.split('|')[0])); }).map(function (k) {
     var parts = k.split('|'), p = byId(parts[0]), ci = Number(parts[1]) || 0, cust = ci !== recIdx(p);
-    return { name: p.name, q: S.cart[k], unit: p.price + (cust ? EXTRA : 0), color: dname(DEC[ci].name), cust: cust };
+    return { id: p.id, img: p.img, name: p.name, q: S.cart[k], unit: p.price + (cust ? EXTRA : 0), color: dname(DEC[ci].name), colorEs: DEC[ci].name, cust: cust };
   });
 }
 function cartMsg(items, total) {
@@ -559,17 +598,16 @@ function cartMsg(items, total) {
 }
 function renderCart() {
   var items = cartItems(), bar = $('cartbar');
-  if (!items.length) { bar.innerHTML = ''; document.body.style.paddingBottom = ''; return; }
+  updNavCart(items);
+  if (!items.length || route().page === 'checkout') { bar.innerHTML = ''; document.body.style.paddingBottom = ''; return; }
   var count = 0, total = 0;
   items.forEach(function (i) { count += i.q; total += i.unit * i.q; });
   var msg = cartMsg(items, total);
   bar.innerHTML = '<div class="cart-in"><div class="cart-txt"><p class="cart-k">' + tr('Tu pedido · ', 'Your order · ') + count + (count === 1 ? ' decant' : ' decants') + ' · ' + fmt(total) + tr(' + envío', ' + shipping') + '</p>' +
     '<p style="font-size:14px;line-height:1.5">' + items.map(function (i) { return i.q + ' × ' + i.name + ' (' + i.color + (i.cust ? ' +$0.50' : '') + ')'; }).join(', ') + '</p>' +
-    '<p style="font-size:12px;color:#b8b2a7">' + tr('Envío no incluido · Pago con Yappy, efectivo o transferencia', 'Shipping not included · Pay with Yappy, cash or transfer') + '</p></div>' +
+    '<p style="font-size:12px;color:#b8b2a7">' + tr('Envío no incluido · Pagas con Yappy o en efectivo al recibir', 'Shipping not included · Pay with Yappy or cash on delivery') + '</p></div>' +
     '<div class="cart-act"><button type="button" class="c-clear" data-act="clear">' + tr('Vaciar', 'Clear') + '</button>' +
-    '<button type="button" class="c-line" data-act="copy">' + (S.copied ? tr('Mensaje copiado', 'Message copied') : tr('Copiar mensaje', 'Copy message')) + '</button>' +
-    '<a class="c-line"' + ext(IG_DM) + '>Instagram</a>' +
-    '<a class="btn btn-bone"' + ext(wa(msg)) + ' style="min-height:46px;padding:0 22px">' + tr('Enviar por WhatsApp', 'Send via WhatsApp') + '</a></div></div>';
+    '<a class="btn btn-bone" href="#/checkout" style="min-height:46px;padding:0 22px">' + tr('Finalizar pedido', 'Check out') + '</a></div></div>';
   bar.setAttribute('data-msg', msg);
   document.body.style.paddingBottom = (bar.offsetHeight + 32) + 'px';
 }
@@ -638,6 +676,138 @@ function quiz() {
 }
 function updQuiz() { $('qprog').style.width = (Math.min(S.q.step, 5) / 5 * 100) + '%'; $('qbody').innerHTML = qbody(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
+/* ---------- finalizar pedido ---------- */
+var CK_KEY = 'scentive-cliente';
+S.ck = { entrega: 'retiro', pago: 'yappy', zona: 'Ciudad de Panamá', recordar: true };
+try { var ckSaved = JSON.parse(localStorage.getItem(CK_KEY) || 'null'); if (ckSaved) { Object.keys(ckSaved).forEach(function (k) { S.ck[k] = ckSaved[k]; }); } } catch (e) {}
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function cartTotal(items) { var t = 0; items.forEach(function (i) { t += i.unit * i.q; }); return Math.round(t * 100) / 100; }
+function navCartLabel(items) { var n = 0; items.forEach(function (i) { n += i.q; }); return tr('Tu pedido', 'Your order') + (n ? ' · ' + n : ''); }
+function updNavCart(items) { var a = document.querySelector('.nav-cta'); if (a) a.textContent = navCartLabel(items); }
+function newCode() { var A = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', c = 'SC-'; for (var i = 0; i < 5; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
+function phoneDigits(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 8) d = '507' + d; return d; }
+function phoneOk(v) { var d = String(v || '').replace(/\D/g, ''); return d.length === 8 || (d.length >= 10 && d.length <= 15); }
+function ckField(name, label, attrs, err) {
+  return '<label class="ck-f' + (err ? ' bad' : '') + '">' + label + '<input name="' + name + '" value="' + esc(S.ck[name] || '') + '" ' + attrs + '>' + (err ? '<span class="ck-err">' + err + '</span>' : '') + '</label>';
+}
+function checkout() {
+  if (S.done) return checkoutDone(S.done);
+  var items = cartItems(), total = cartTotal(items), E = S.ckErr || {};
+  if (!items.length) {
+    return '<section class="wrap" style="padding-top:72px;padding-bottom:140px"><div class="ck-done"><p class="eyebrow">' + tr('Tu pedido', 'Your order') + '</p>' +
+      '<h1 style="font-size:clamp(48px,6vw,80px);line-height:1">' + tr('Tu pedido está vacío.', 'Your order is empty.') + '</h1>' +
+      '<p class="muted" style="font-size:16px;line-height:1.7">' + tr('Elige tus decants en el catálogo y vuelve aquí para finalizar.', 'Pick your decants in the catalog and come back here to check out.') + '</p>' +
+      '<a class="btn btn-ink" href="#/catalogo">' + tr('Ver catálogo', 'See catalog') + '</a></div></section>';
+  }
+  var opt = function (group, value, title, desc) {
+    return '<label class="ck-opt"><input type="radio" name="' + group + '" value="' + value + '"' + (S.ck[group] === value ? ' checked' : '') + '><b>' + title + '</b><span>' + desc + '</span></label>';
+  };
+  var envio = S.ck.entrega === 'envio';
+  return '<section class="wrap" style="padding-top:72px;padding-bottom:140px">' +
+    '<a class="link plain" href="#/catalogo">' + tr('← Seguir eligiendo', '← Keep browsing') + '</a>' +
+    '<div class="up head-row" style="margin:28px 0 56px"><div><p class="eyebrow" style="margin-bottom:16px">' + tr('Tu pedido', 'Your order') + '</p><h1 style="font-size:clamp(52px,7vw,96px);line-height:.95">' + tr('Finalizar pedido', 'Check out') + '</h1></div>' +
+    '<p class="muted" style="max-width:380px;font-size:16px;line-height:1.7">' + tr('Sin crear cuenta. Solo necesitamos tu nombre y tu WhatsApp para coordinar la entrega.', 'No account needed. We just need your name and WhatsApp to arrange delivery.') + '</p></div>' +
+    '<div class="ck-grid"><form id="ck-form" class="ck-form" novalidate>' +
+      '<fieldset><legend>' + tr('1 · Tus datos', '1 · Your details') + '</legend><div class="ck-row">' +
+        ckField('nombre', tr('Nombre y apellido', 'Full name'), 'autocomplete="name" required maxlength="80"', E.nombre) +
+        ckField('whatsapp', 'WhatsApp', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="6123-4567" required maxlength="20"', E.whatsapp) +
+      '</div></fieldset>' +
+      '<fieldset><legend>' + tr('2 · Entrega', '2 · Delivery') + '</legend><div class="ck-opts">' +
+        opt('entrega', 'retiro', tr('Retiro', 'Pick up'), tr('Te escribimos para coordinar dónde y cuándo retirarlo.', 'We’ll message you to arrange where and when to pick it up.')) +
+        opt('entrega', 'envio', tr('Envío', 'Delivery'), tr('Te lo llevamos. El envío se paga aparte según tu zona.', 'We bring it to you. Shipping is paid separately depending on your area.')) +
+      '</div>' + (envio ? '<label class="ck-f">' + tr('Zona', 'Area') + '<select name="zona">' + ['Ciudad de Panamá', 'Panamá Oeste', 'Otra'].map(function (z) { return '<option value="' + z + '"' + (S.ck.zona === z ? ' selected' : '') + '>' + (z === 'Otra' ? tr('Otra', 'Other') : z) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="ck-f' + (E.direccion ? ' bad' : '') + '">' + tr('Dirección', 'Address') + '<textarea name="direccion" autocomplete="street-address" maxlength="300" placeholder="' + tr('Barriada, calle, casa o edificio y alguna referencia', 'Neighborhood, street, house or building and a landmark') + '">' + esc(S.ck.direccion || '') + '</textarea>' + (E.direccion ? '<span class="ck-err">' + E.direccion + '</span>' : '') + '</label>' : '') +
+      '</fieldset>' +
+      '<fieldset><legend>' + tr('3 · Pago', '3 · Payment') + '</legend><div class="ck-opts">' +
+        opt('pago', 'yappy', 'Yappy', tr('Pagas ahora escaneando nuestro QR. Te lo mostramos al confirmar.', 'Pay now by scanning our QR. We show it when you confirm.')) +
+        opt('pago', 'efectivo', tr('Efectivo', 'Cash'), tr('Pagas cuando recibes tu pedido.', 'Pay when you receive your order.')) +
+      '</div></fieldset>' +
+      '<label class="ck-f">' + tr('Notas (opcional)', 'Notes (optional)') + '<textarea name="notas" maxlength="400" placeholder="' + tr('Algo que debamos saber', 'Anything we should know') + '">' + esc(S.ck.notas || '') + '</textarea></label>' +
+      '<p hidden><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>' +
+      '<label class="ck-check"><input type="checkbox" name="recordar"' + (S.ck.recordar ? ' checked' : '') + '>' + tr('Recordar mis datos en este dispositivo', 'Remember my details on this device') + '</label>' +
+      (S.ckMsg ? '<div class="ck-msg" role="alert">' + S.ckMsg + '</div>' : '') +
+      '<button type="submit" class="btn btn-ink" style="align-self:stretch;min-height:58px"' + (S.sending ? ' disabled' : '') + '>' + (S.sending ? tr('Enviando…', 'Sending…') : tr('Confirmar pedido · ', 'Confirm order · ') + fmt(total)) + '</button>' +
+      '<p class="muted" style="font-size:13px;line-height:1.6;margin-top:-20px">' + tr('Usamos tu nombre y tu WhatsApp solo para este pedido.', 'We only use your name and WhatsApp for this order.') + '</p>' +
+    '</form>' +
+    '<aside class="ck-sum"><p class="eyebrow">' + tr('Resumen', 'Summary') + '</p>' +
+      items.map(function (i) {
+        return '<div class="ck-it"><img src="' + i.img + '" alt=""><div><div>' + i.q + ' × ' + esc(i.name) + '</div><div class="muted" style="font-size:12px">5 ml · ' + tr('decant ', '') + esc(i.color) + tr('', ' decant') + (i.cust ? ' +$0.50' : '') + '</div></div><div>' + fmt(i.unit * i.q) + '</div></div>';
+      }).join('') +
+      '<div class="ck-line"><span>' + tr('Envío', 'Shipping') + '</span><span>' + (envio ? tr('Se coordina aparte', 'Arranged separately') : tr('Retiro: sin costo', 'Pick up: free')) + '</span></div>' +
+      '<div class="ck-total"><span class="eyebrow">Total</span><span class="serif">' + fmt(total) + '</span></div>' +
+    '</aside></div></section>';
+}
+function checkoutDone(d) {
+  var yappy = d.pago === 'yappy';
+  return '<section class="wrap" style="padding-top:72px;padding-bottom:140px"><div class="ck-done up">' +
+    '<p class="eyebrow">' + tr('Pedido recibido', 'Order received') + '</p>' +
+    '<h1 style="font-size:clamp(44px,6vw,80px);line-height:1">' + tr('¡Gracias, ', 'Thank you, ') + esc(d.nombre.split(' ')[0]) + '!</h1>' +
+    '<p class="muted" style="font-size:16px;line-height:1.7">' + tr('Tu código de pedido es', 'Your order code is') + '</p><p class="ck-code">' + d.codigo + '</p>' +
+    (yappy
+      ? '<div class="ck-pay"><p class="eyebrow">' + tr('Paga con Yappy', 'Pay with Yappy') + '</p><p class="serif" style="font-size:44px;line-height:1">' + fmt(d.total) + '</p>' +
+        '<img class="ck-qr" src="' + YAPPY.qr + '" alt="' + tr('Código QR de Yappy de ', 'Yappy QR code for ') + esc(YAPPY.nombre) + '">' +
+        '<ol class="ck-steps"><li>' + tr('Abre Yappy y escanea el QR.', 'Open Yappy and scan the QR.') + '</li>' +
+        '<li>' + tr('Paga ', 'Pay ') + '<b>' + fmt(d.total) + '</b>' + tr(' a ', ' to ') + '<b>' + esc(YAPPY.nombre) + '</b>.</li>' +
+        '<li>' + tr('En el mensaje del pago escribe tu código ', 'In the payment message, write your code ') + '<b>' + d.codigo + '</b>.</li></ol>' +
+        (YAPPY.numero ? '<p style="font-size:14px;line-height:1.6">' + tr('¿Estás en el celular y no puedes escanear? En Yappy, envía el pago al ', 'On your phone and can’t scan? In Yappy, send the payment to ') + '<b>' + YAPPY.numero + '</b>.</p>' : '') +
+        '<a class="link" href="' + YAPPY.qr + '" download="Scentive-Yappy-QR.png" style="font-size:11px">' + tr('Guardar el QR', 'Save the QR') + '</a>' +
+        '<p class="muted" style="font-size:14px;line-height:1.6">' + (d.entrega === 'envio' ? tr('El envío se paga aparte: te escribimos por WhatsApp con el costo según tu zona.', 'Shipping is paid separately: we’ll message you on WhatsApp with the cost for your area.') : tr('Te escribimos por WhatsApp para coordinar el retiro.', 'We’ll message you on WhatsApp to arrange the pick-up.')) + '</p></div>'
+      : '<div class="ck-pay"><p class="eyebrow">' + tr('Pagas en efectivo al recibir', 'Pay in cash on delivery') + '</p><p class="serif" style="font-size:44px;line-height:1">' + fmt(d.total) + (d.entrega === 'envio' ? '<span style="font-size:22px">' + tr(' + envío', ' + shipping') + '</span>' : '') + '</p>' +
+        '<p class="muted" style="font-size:15px;line-height:1.7">' + tr('Te escribimos por WhatsApp al ', 'We’ll message you on WhatsApp at ') + esc(d.whatsappVer) + tr(' para coordinar la entrega.', ' to arrange delivery.') + '</p></div>') +
+    '<a class="btn btn-ink" href="#/catalogo">' + tr('Seguir viendo perfumes', 'Keep browsing') + '</a></div></section>';
+}
+function ckRead(form) {
+  var f = form.elements;
+  ['nombre', 'whatsapp', 'direccion', 'notas', 'zona'].forEach(function (k) { if (f[k]) S.ck[k] = f[k].value; });
+  ['entrega', 'pago'].forEach(function (k) { var v = form.querySelector('input[name="' + k + '"]:checked'); if (v) S.ck[k] = v.value; });
+  if (f.recordar) S.ck.recordar = f.recordar.checked;
+}
+document.addEventListener('input', function (e) { var form = e.target.closest && e.target.closest('#ck-form'); if (form) ckRead(form); });
+document.addEventListener('change', function (e) {
+  var form = e.target.closest && e.target.closest('#ck-form'); if (!form) return;
+  ckRead(form);
+  if (e.target.name === 'entrega') render(true);
+});
+document.addEventListener('submit', function (e) {
+  var form = e.target; if (!form || form.id !== 'ck-form') return;
+  e.preventDefault(); ckRead(form);
+  if (S.sending) return;
+  var E = {}, items = cartItems();
+  if (!items.length) return;
+  if ((S.ck.nombre || '').trim().length < 2) E.nombre = tr('Escribe tu nombre.', 'Enter your name.');
+  if (!phoneOk(S.ck.whatsapp)) E.whatsapp = tr('Escribe un WhatsApp válido, por ejemplo 6123-4567.', 'Enter a valid WhatsApp number, e.g. 6123-4567.');
+  if (S.ck.entrega === 'envio' && (S.ck.direccion || '').trim().length < 6) E.direccion = tr('Escribe la dirección de entrega.', 'Enter the delivery address.');
+  S.ckErr = E; S.ckMsg = '';
+  if (Object.keys(E).length) { render(true); var bad = document.querySelector('.ck-f.bad input,.ck-f.bad textarea'); if (bad) bad.focus(); return; }
+  var total = cartTotal(items), code = newCode(), digits = phoneDigits(S.ck.whatsapp);
+  var envio = S.ck.entrega === 'envio';
+  var data = {
+    'form-name': 'pedido', codigo: code, nombre: S.ck.nombre.trim(), whatsapp: '+' + digits,
+    entrega: envio ? 'Envío' : 'Retiro', zona: envio ? S.ck.zona : '', direccion: envio ? S.ck.direccion.trim() : '',
+    pago: S.ck.pago === 'yappy' ? 'Yappy' : 'Efectivo',
+    productos: items.map(function (i) { return i.q + ' × ' + i.name + ' (5 ml, decant ' + i.colorEs + (i.cust ? ', color a elección' : '') + ') ' + fmt(i.unit) + ' c/u'; }).join('\n'),
+    items: JSON.stringify(items.map(function (i) { return { id: i.id, perfume: i.name, cant: i.q, ml: 5, precio: i.unit, color: i.colorEs }; })),
+    total: String(total), notas: (S.ck.notas || '').trim(), idioma: L, fecha: new Date().toISOString(),
+    empresa: form.elements.empresa ? form.elements.empresa.value : ''
+  };
+  S.sending = true; render(true);
+  var body = Object.keys(data).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&');
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    try {
+      if (S.ck.recordar) localStorage.setItem(CK_KEY, JSON.stringify({ nombre: S.ck.nombre, whatsapp: S.ck.whatsapp, entrega: S.ck.entrega, zona: S.ck.zona, direccion: S.ck.direccion, pago: S.ck.pago, recordar: true }));
+      else localStorage.removeItem(CK_KEY);
+    } catch (x) {}
+    S.done = { codigo: code, nombre: data.nombre, total: total, pago: S.ck.pago, entrega: S.ck.entrega, whatsappVer: S.ck.whatsapp };
+    S.ck.notas = ''; S.cart = {}; save(); S.sending = false; render();
+  }).catch(function () {
+    S.sending = false;
+    S.ckMsg = tr('No pudimos enviar tu pedido. Revisa tu conexión e inténtalo otra vez. Si sigue sin funcionar, ', 'We couldn’t send your order. Check your connection and try again. If it still doesn’t work, ') +
+      '<a' + ext(wa(cartMsg(items, total) + ' ' + tr('Nombre: ', 'Name: ') + data.nombre + '.')) + ' style="color:inherit">' + tr('envíalo por WhatsApp', 'send it on WhatsApp') + '</a>.';
+    render(true);
+  });
+});
+
 /* ---------- cómo pedir ---------- */
 function FAQ() {
   return [
@@ -648,7 +818,7 @@ function FAQ() {
     [tr('¿Puedo elegir el color de mi decant?', 'Can I choose my decant color?'), tr('Sí. Cada fragancia trae un color recomendado que va incluido. Si prefieres otro de nuestros colores, son $0.50 adicionales por decant.', 'Yes. Each fragrance comes with a recommended color that’s included. If you’d rather have another of our colors, it’s $0.50 extra per decant.')],
     [tr('¿Qué significa «Alternativa a…»?', 'What does “Alternative to…” mean?'), tr('Algunas fragancias de casas árabes tienen un aroma parecido al de un perfume de diseñador, y lo indicamos en su ficha. Son perfumes originales de su propia marca, no el perfume de diseñador.', 'Some Arabian-house fragrances smell similar to a designer perfume, and we note it on their page. They’re original perfumes from their own brand, not the designer perfume.')],
     [tr('¿De dónde salen los precios de los originales?', 'Where do the original prices come from?'), tr('Son precios de lista del frasco original en tiendas oficiales de EE. UU. (Sephora, Ulta, Armani y Target) en diciembre de 2026. Son solo una referencia y pueden cambiar.', 'They’re list prices for the original bottle at official US retailers (Sephora, Ulta, Armani and Target) in December 2026. They’re a reference only and may change.')],
-    [tr('¿Cómo pago?', 'How do I pay?'), tr('Con Yappy, efectivo o transferencia bancaria.', 'With Yappy, cash or bank transfer.')],
+    [tr('¿Cómo pago?', 'How do I pay?'), tr('Con Yappy al hacer tu pedido en la web (escaneas nuestro QR), o en efectivo cuando lo recibes.', 'With Yappy when you place your order on the website (scan our QR), or in cash when you receive it.')],
     [tr('¿El envío está incluido?', 'Is shipping included?'), tr('No. El precio de los decants no incluye el envío. Puedes retirar tu pedido o pedir entrega en Panamá; el envío se paga aparte y te confirmamos el costo según tu zona.', 'No. Decant prices don’t include shipping. You can pick up your order or request delivery in Panama; shipping is paid separately and we’ll confirm the cost based on your area.')]
   ];
 }
@@ -661,13 +831,13 @@ function faqList() {
 }
 function pedir() {
   var steps = [['01', tr('Elige', 'Choose'), tr('Explora el catálogo o haz el test de perfil olfativo.', 'Browse the catalog or take the scent profile quiz.')],
-    ['02', tr('Escríbenos', 'Message us'), tr('Mándanos tu pedido por DM a @scentive.pty o por WhatsApp al +507 6475-7253.', 'Send us your order by DM at @scentive.pty or on WhatsApp at +507 6475-7253.')],
-    ['03', tr('Paga', 'Pay'), tr('Te confirmamos el total y pagas con Yappy, efectivo o transferencia bancaria.', 'We confirm the total and you pay with Yappy, cash or bank transfer.')],
+    ['02', tr('Haz tu pedido', 'Place your order'), tr('Añade tus decants y toca «Finalizar pedido». Sin crear cuenta: solo tu nombre y tu WhatsApp.', 'Add your decants and tap “Check out”. No account needed: just your name and WhatsApp.')],
+    ['03', tr('Paga', 'Pay'), tr('Con Yappy al momento, escaneando nuestro QR, o en efectivo cuando lo recibes.', 'With Yappy right away by scanning our QR, or in cash when you receive it.')],
     ['04', tr('Recibe', 'Receive'), tr('Retiras o te lo enviamos. El envío no está incluido: se paga aparte según tu zona.', 'Pick it up or we deliver it. Shipping isn’t included: it’s paid separately depending on your area.')]];
   var icn = function (path) { return '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.3">' + path + '</svg>'; };
   return '<section class="wrap" style="padding-top:72px;padding-bottom:96px">' +
     '<div class="up head-row" style="margin-bottom:72px"><div><p class="eyebrow" style="margin-bottom:16px">' + tr('Pedidos', 'Orders') + '</p><h1 style="font-size:clamp(56px,7vw,96px);line-height:.95">' + tr('Cómo pedir', 'How to order') + '</h1></div>' +
-    '<p class="muted" style="max-width:380px;font-size:16px;line-height:1.7">' + tr('Sin cuentas ni formularios. Eliges, nos escribes y lo coordinamos contigo.', 'No accounts or forms. You choose, message us and we sort it out with you.') + '</p></div>' +
+    '<p class="muted" style="max-width:380px;font-size:16px;line-height:1.7">' + tr('Sin crear cuenta. Eliges, haces tu pedido aquí y te escribimos por WhatsApp para coordinar la entrega.', 'No account needed. You choose, order here and we message you on WhatsApp to arrange delivery.') + '</p></div>' +
     '<div aria-hidden="true" style="height:1px;background:#ddd6ca;margin-bottom:40px"><div style="height:1px;background:#121212;transform-origin:left;animation:grow 1.6s cubic-bezier(.2,.7,.2,1) .3s both"></div></div>' +
     '<div class="steps" style="gap:40px">' + steps.map(function (s, i) {
       return '<div class="up" style="animation-delay:' + (0.2 + i * 0.12) + 's;display:flex;flex-direction:column;gap:14px"><span class="serif" style="font-size:56px;line-height:1">' + s[0] + '</span>' +
@@ -687,7 +857,7 @@ function pedir() {
 }
 
 /* ---------- router ---------- */
-function titles(page) { return { inicio: tr('Scentive · Decants de perfume en Panamá', 'Scentive · Perfume decants in Panama'), catalogo: tr('Catálogo · Scentive', 'Catalog · Scentive'), perfil: tr('Perfil olfativo · Scentive', 'Scent profile · Scentive'), pedir: tr('Cómo pedir · Scentive', 'How to order · Scentive') }[page]; }
+function titles(page) { return { inicio: tr('Scentive · Decants de perfume en Panamá', 'Scentive · Perfume decants in Panama'), catalogo: tr('Catálogo · Scentive', 'Catalog · Scentive'), perfil: tr('Perfil olfativo · Scentive', 'Scent profile · Scentive'), pedir: tr('Cómo pedir · Scentive', 'How to order · Scentive'), checkout: tr('Finalizar pedido · Scentive', 'Check out · Scentive') }[page]; }
 function render(keepScroll) {
   var r = route(), html;
   document.documentElement.lang = L;
@@ -696,6 +866,7 @@ function render(keepScroll) {
   else if (r.page === 'perfume') { var p = byId(r.arg); html = product(r.arg); document.title = p ? p.name + ' · Scentive' : titles('catalogo'); }
   else if (r.page === 'perfil') html = quiz();
   else if (r.page === 'pedir') html = pedir();
+  else if (r.page === 'checkout') html = checkout();
   else { r.page = 'inicio'; html = home(); }
   if (r.page !== 'perfume') document.title = titles(r.page);
   var header = $('header');
@@ -712,6 +883,7 @@ window.addEventListener('hashchange', function () {
   var r = route();
   if (r.page === 'perfume') { S.color = null; S.qty = 1; S.added = false; }
   if (r.page === 'perfil') S.q = { step: 0 };
+  if (r.page !== 'checkout') S.done = null;
   render();
 });
 document.addEventListener('click', function (e) {
