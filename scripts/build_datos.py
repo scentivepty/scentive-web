@@ -1,21 +1,44 @@
-"""Build the website's datos.js from a db_list export of the panel's `catalogo` collection.
-Usage: python3 build_datos.py <db_list_file> <out_datos.js>
-Only enVenta (bool) and precio (5 ml price, number) are taken, for ids the website knows."""
+"""Build the website's datos.js from the admin panel's data.
+Usage: python3 -I scripts/build_datos.py <input> <out datos.js>
+<input> is either a JSON file {"perfumes": {id: {"enVenta": bool, "precio": number}}}
+(what the panel's Publicar button sends) or a db_list export of the panel's `catalogo`
+collection (one JSON document per line). Only enVenta and the 5 ml precio are taken,
+for perfume ids the website knows."""
 import json, sys, datetime
 KNOWN = ['bad-boy-cobalt', 'burj-dubai', 'asad-bourbon', 'yara', 'the-kingdom', 'mega-odyssey', 'million-gold-elixir', 'hawas-malibu', 'legend-red', 'suqraat']
-out = {}
-for line in open(sys.argv[1], encoding='utf-8'):
-    line = line.strip()
-    i = line.find('{')
-    if i < 0: continue
-    try: doc = json.loads(line[i:])
-    except Exception: continue
-    pid, d = doc.get('id'), doc.get('data') or {}
-    if pid not in KNOWN: continue
+
+def entry(d):
     e = {'enVenta': d.get('enVenta') is not False}
     p = d.get('precio')
-    if isinstance(p, (int, float)) and 0 < p < 1000: e['precio'] = p
-    out[pid] = e
+    if isinstance(p, (int, float)) and not isinstance(p, bool) and 0 < p < 1000:
+        e['precio'] = int(p) if float(p).is_integer() else round(float(p), 2)
+    return e
+
+raw = open(sys.argv[1], encoding='utf-8').read()
+out = {}
+try:
+    j = json.loads(raw)
+except Exception:
+    j = None
+if isinstance(j, dict):
+    src = j.get('perfumes', j)
+    for pid, d in (src.items() if isinstance(src, dict) else []):
+        if pid in KNOWN and isinstance(d, dict):
+            out[pid] = entry(d)
+else:
+    for line in raw.splitlines():
+        i = line.find('{')
+        if i < 0:
+            continue
+        try:
+            doc = json.loads(line[i:])
+        except Exception:
+            continue
+        pid, d = doc.get('id'), doc.get('data') or {}
+        if pid in KNOWN and isinstance(d, dict):
+            out[pid] = entry(d)
+if not out:
+    sys.exit('No se encontraron perfumes conocidos en los datos: no se cambia datos.js')
 data = {'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'perfumes': dict(sorted(out.items()))}
 js = '/* Generado desde el panel de administración de Scentive. No editar a mano. */\nwindow.SCENTIVE_DATOS = ' + json.dumps(data, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
 open(sys.argv[2], 'w', encoding='utf-8').write(js)
