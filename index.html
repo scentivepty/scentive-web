@@ -220,6 +220,14 @@ h1,h2,h3,p{margin:0}
 
 <script src="datos.js"></script>
 <script>
+/* Seasonal theme: datos.js decides ("normal" or "navidad"); ?tema=navidad previews it. The normal theme never changes. */
+(function () {
+  var t = (window.SCENTIVE_DATOS && window.SCENTIVE_DATOS.tema) || 'normal', m = /[?&]tema=(navidad|normal)(?:&|$)/.exec(location.search);
+  if (m) t = m[1];
+  if (t === 'navidad') { var s = document.createElement('script'); s.src = 'temas/navidad.js'; document.head.appendChild(s); }
+})();
+</script>
+<script>
 (function () {
 'use strict';
 var WA_NUM = '50764757253';
@@ -694,6 +702,7 @@ function render(keepScroll) {
   header.className = 'site-header' + (r.page === 'inicio' ? ' dark' : '');
   header.innerHTML = nav(r.page);
   $('app').innerHTML = html;
+  if (window.SCENTIVE_TEMA && window.SCENTIVE_TEMA.render) { try { window.SCENTIVE_TEMA.render(r.page, L); } catch (e) {} }
   $('footer').innerHTML = footer();
   renderCart();
   if (!keepScroll) window.scrollTo(0, 0);
