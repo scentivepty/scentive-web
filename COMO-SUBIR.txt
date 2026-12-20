@@ -1,0 +1,16 @@
+CÓMO SUBIR LA WEB DE SCENTIVE
+
+1. Descomprime este .zip. Te queda una carpeta con index.html y la carpeta img.
+2. Desde una computadora, entra a https://app.netlify.com/drop
+3. Crea una cuenta gratis (puedes entrar con Google).
+4. Arrastra la carpeta completa a la página.
+5. En segundos la web queda en línea con una dirección tipo algo.netlify.app.
+   Puedes cambiar el nombre en: Site configuration > Change site name (por ejemplo scentive-pty).
+
+Para actualizarla más adelante:
+- Pide los cambios y te llegará una carpeta nueva.
+- En Netlify entra a tu sitio > Deploys y arrastra la carpeta nueva.
+
+Dominio propio (opcional):
+- Compra el dominio (por ejemplo scentivepty.com).
+- En Netlify: Domain management > Add a domain, y sigue los pasos.

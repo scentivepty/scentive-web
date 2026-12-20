@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scentive · Decants de perfume en Panamá</title>
+<meta name="description" content="Decants de 5 ml de perfumes originales de diseñador y casas árabes, en envases metálicos. Ciudad de Panamá y Panamá Oeste.">
+<meta property="og:title" content="Scentive · El lujo, en 5 ml.">
+<meta property="og:description" content="Decants de perfumes originales en Panamá. Prueba antes de comprar el frasco entero.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f0ea;color:#121212;font-family:Manrope,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.serif,h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300}
+.wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#5f5a52}
+.muted{color:#5f5a52}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border:0;border-radius:999px;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn-ink{background:#121212;color:#f3f0ea}
+.btn-bone{background:#f3f0ea;color:#0b0b0b}
+.link{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:12px 0;border-bottom:1px solid currentColor;background:none;border-top:0;border-left:0;border-right:0;color:inherit;font-family:inherit;cursor:pointer}
+.link.plain{border-bottom:0}
+.h-sec{font-size:clamp(40px,5vw,68px);line-height:1}
+.sec{padding-top:120px;padding-bottom:120px}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+
+/* header */
+.site-header{background:#f3f0ea;color:#121212;border-bottom:1px solid #ddd6ca}
+.site-header.dark{background:#0b0b0b;color:#f3f0ea;border-color:rgba(243,240,234,.12)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 40px;padding-top:18px;padding-bottom:18px}
+.logo{display:inline-flex;padding:6px 0}
+.logo img{height:36px;width:auto}
+.logo .l-dark,.dark .logo .l-light{display:none}
+.dark .logo .l-dark{display:block}
+.nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nav-links a{text-decoration:none;padding:14px 0 12px;border-bottom:1px solid transparent;color:#5f5a52}
+.dark .nav-links a{color:#b8b2a7}
+.nav-links a.on{color:inherit;border-color:currentColor}
+.nav-links a.nav-cta{color:inherit;border:1px solid currentColor;border-radius:999px;padding:12px 20px}
+
+.lang{display:inline-flex;border:1px solid currentColor;border-radius:999px;padding:2px;gap:2px;margin-left:4px}
+.lang button{min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:11px;letter-spacing:.14em;cursor:pointer;opacity:.7}
+.lang button.on{background:#121212;color:#f3f0ea;opacity:1}
+.dark .lang button.on{background:#f3f0ea;color:#0b0b0b}
+
+/* animations */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+@keyframes sheen{from{background-position:160% 0}to{background-position:-60% 0}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:.95;transform:scale(1.04)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.up{animation:up .95s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+.float{animation:float 6s ease-in-out infinite}
+.glow{position:absolute;border-radius:50%;animation:glow 6s ease-in-out infinite}
+.lift{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.lift:hover{transform:translateY(-8px)}
+.zoom{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.card:hover .zoom{transform:scale(1.07)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* hero */
+.hero{background:#0b0b0b;color:#f3f0ea;overflow:hidden}
+.hero-in{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:40px;padding-bottom:80px}
+.hero-txt{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.hero-h{font-size:clamp(64px,9vw,136px);line-height:.92}
+.hero-p{max-width:460px;font-size:17px;line-height:1.7;color:#b8b2a7}
+.hero-vis{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.stage{position:relative;width:100%;height:clamp(420px,60vw,540px);display:flex;align-items:center;justify-content:center}
+.stage .glow{width:min(460px,90vw);height:min(460px,90vw);transition:background .8s}
+.stage .shadow{position:absolute;bottom:24px;width:150px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.95),rgba(0,0,0,0))}
+.hero-dec{position:relative;height:min(460px,82%);aspect-ratio:.243}
+.hero-dec img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.94);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.hero-dec img.on{opacity:1;transform:none}
+.sheen{position:absolute;top:1%;bottom:1%;left:8%;right:8%;border-radius:14px;mix-blend-mode:soft-light;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 62%);background-size:250% 100%;animation:sheen 4.2s ease-in-out infinite}
+.swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.sw{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.sw:hover{transform:scale(1.12)}
+.sw span{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px rgba(243,240,234,.2)}
+.sw.on span{box-shadow:0 0 0 2px #0b0b0b,0 0 0 3px #f3f0ea}
+.marquee{border-top:1px solid #222224;overflow:hidden;padding:26px 0}
+.mq{display:flex;width:max-content;align-items:center;animation:marquee 40s linear infinite}
+.mq span{display:flex;align-items:center;gap:48px;padding-right:48px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:34px;white-space:nowrap}
+.mq i{width:5px;height:5px;border-radius:50%;background:#c9a467}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:48px}
+.step{border-top:1px solid #121212;padding-top:24px;display:flex;flex-direction:column;gap:14px}
+.step span{font-size:13px;letter-spacing:.2em;color:#5f5a52}
+.step h3{font-weight:400;font-size:34px}
+.step p{font-size:15px;line-height:1.7;color:#5f5a52}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:40px 24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:6px;color:#121212;text-decoration:none}
+.panel{position:relative;width:100%;border-radius:4px;background:#e8e3d9;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.panel img{width:auto;max-width:72%;object-fit:contain;mix-blend-mode:multiply}
+.fam{position:absolute;top:14px;left:16px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#5f5a52}
+.badge{position:absolute;bottom:12px;left:12px;padding:4px 10px;border-radius:999px;background:#8f6524;color:#f3f0ea;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.c-brand{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5f5a52}
+.c-name{font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.05}
+.c-notes{font-size:13px;color:#5f5a52}
+.c-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;line-height:1.3}
+.c-foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #ddd6ca;padding-top:12px;margin-top:8px}
+.c-ver{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+
+/* catalog */
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;padding:20px 0;margin-bottom:40px;border-top:1px solid #ddd6ca;border-bottom:1px solid #ddd6ca}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--b);background:var(--t);color:#121212;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s,transform .3s,border-color .3s}
+.chip:hover{transform:translateY(-2px)}
+.ic{display:inline-flex;color:var(--c);transition:color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.chip:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip.on .ic{color:#fff}
+.seg{display:inline-flex;border:1px solid #cfc7b9;border-radius:999px;padding:3px;gap:2px;background:#f7f5f0}
+.seg button{min-height:40px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#5f5a52;font:inherit;font-size:13px;cursor:pointer;transition:background .3s,color .3s}
+.seg button.on{background:#121212;color:#f3f0ea}
+.fdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.agot{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#5f5a52;color:#f3f0ea;font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1}
+.card.off .panel img{opacity:.38;filter:grayscale(1)}
+.card.off .c-name,.card.off .c-foot .serif{color:#8a847a}
+.soldout{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #ddd6ca;border-radius:4px;background:#efeae1}
+.best{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;background:#0b0b0b;color:#e8cf95;font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1}
+.best svg{width:10px;height:10px;fill:#e8cf95}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:12px;border:1px solid #ddd6ca;border-radius:4px;padding:18px}
+.cmp > div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cmp .serif{font-size:34px;line-height:1}
+.cmp .vs{align-self:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a847a}
+.cmp .mine{color:#121212}
+.pvid{display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px;margin-top:112px}
+.pvid video{width:min(360px,100%);aspect-ratio:9/16;height:auto;border-radius:4px;background:#0b0b0b;display:block;box-shadow:0 30px 60px rgba(40,30,15,.18)}
+.pvid .txt{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:18px;max-width:460px}
+.gen{position:absolute;bottom:16px;right:16px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#5f5a52}
+.fpill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;background:var(--t);border:1px solid var(--b)}
+.gpill{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font-size:13px;background:#121212;color:#f3f0ea}
+.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:#5f5a52;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sorts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;font-size:13px}
+.sorts button{min-height:44px;padding:0;border:0;background:transparent;font:inherit;cursor:pointer;color:#5f5a52;text-underline-offset:6px}
+.sorts button.on{color:#121212;text-decoration:underline}
+
+/* product */
+.p-grid{display:flex;flex-wrap:wrap;gap:56px;margin-top:24px}
+.p-left{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.p-stage{height:clamp(420px,55vw,560px);border-radius:4px;background:#e8e3d9;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.p-stage .glow{width:440px;height:440px;background:radial-gradient(closest-side,#fbf9f4,rgba(232,227,217,0))}
+.p-stage img{position:relative;height:62%;width:auto;max-width:62%;object-fit:contain;mix-blend-mode:multiply}
+.p-decant{display:flex;align-items:center;gap:16px;padding:12px 16px;border:1px solid #ddd6ca;border-radius:4px}
+.p-decant img{height:88px;width:auto}
+.p-right{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:28px;padding-top:8px}
+.p-name{font-size:clamp(48px,6vw,84px);line-height:.95}
+.label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5f5a52}
+.blk{display:flex;flex-direction:column;gap:12px;border-top:1px solid #ddd6ca;padding-top:20px}
+.pyr div{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid #ddd6ca}
+.pyr span:first-child{width:88px;flex:none}
+.pyr span:last-child{font-size:15px;line-height:1.5}
+.dcs{display:flex;flex-wrap:wrap;gap:8px}
+.dc{position:relative;width:56px;height:92px;padding:0;border-radius:8px;border:1px solid #ddd6ca;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}
+.dc:hover{transform:translateY(-4px)}
+.dc.on{border-color:#121212;background:#e8e3d9}
+.dc img{height:72px;width:auto}
+.dc .rec{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#b8893d;box-shadow:0 0 0 2px #f3f0ea}
+.pill{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #121212;background:#121212;color:#f3f0ea;font:inherit;font-size:14px}
+.pill.off{border:1px dashed #b5ad9f;background:transparent;color:#6b665e}
+.qty{display:flex;align-items:center;border:1px solid #cfc7b9;border-radius:999px}
+.qty button{width:48px;height:48px;border:0;background:transparent;font:inherit;font-size:20px;cursor:pointer;color:#121212}
+.qty span{min-width:28px;text-align:center;font-size:16px}
+.small{font-size:13px;line-height:1.6;color:#5f5a52}
+
+/* quiz */
+.prog{height:1px;background:#ddd6ca;margin-bottom:56px}
+.prog div{height:1px;background:#121212;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opt{text-align:left;padding:28px 24px;border:1px solid #cfc7b9;border-radius:6px;background:transparent;font:inherit;color:#121212;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,background .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.opt:hover{border-color:#121212;background:#ebe6dd;transform:translateY(-3px)}
+.opt b{font-weight:400;font-size:12px;letter-spacing:.2em;color:#5f5a52}
+.opt strong{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:34px;line-height:1}
+.opt small{font-size:14px;line-height:1.5;color:#5f5a52}
+
+/* faq */
+.faq-q{width:100%;min-height:72px;padding:20px 0;border:0;background:transparent;font:inherit;color:#121212;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left}
+.faq-q span:first-child{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2}
+.pm{flex:none;width:32px;height:32px;border:1px solid #cfc7b9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.faq-a{padding:0 56px 28px 0;font-size:16px;line-height:1.7;color:#5f5a52;animation-duration:.5s}
+.contact{color:#121212;text-decoration:none;border:1px solid #cfc7b9;border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.contact:hover{border-color:#121212}
+
+/* footer */
+.site-footer{background:#0b0b0b;color:#f3f0ea}
+.foot-in{padding-top:112px;padding-bottom:40px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;padding-top:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.foot-links a{color:#b8b2a7;text-decoration:none;padding:14px 0}
+.foot-bottom{width:100%;margin-top:40px;padding-top:24px;border-top:1px solid #222224;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8f897f}
+
+/* cart */
+#cartbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:20}
+.cart-in{max-width:1192px;margin:0 auto;background:#121212;color:#f3f0ea;border-radius:16px;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.cart-txt{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cart-k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b8b2a7}
+.cart-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.c-line{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid #5a5650;border-radius:999px;background:transparent;color:#f3f0ea;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.c-clear{min-height:44px;padding:0 4px;border:0;background:transparent;color:#b8b2a7;font:inherit;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<header id="header" class="site-header"></header>
+<main id="app"><noscript><p style="padding:48px 24px">Activa JavaScript para ver la tienda de Scentive.</p></noscript></main>
+<footer class="site-footer" id="footer"></footer>
+<div id="cartbar" aria-live="polite"></div>
+
+<script src="datos.js"></script>
+<script>
+(function () {
+'use strict';
+var WA_NUM = '50764757253';
+var IG_DM = 'https://ig.me/m/scentive.pty';
+var IG = 'https://www.instagram.com/scentive.pty/';
+var EXTRA = 0.5;
+
+/* ---------- idioma ---------- */
+var L = 'es';
+try { L = localStorage.getItem('scentive-lang') || ((navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'es'); } catch (e) {}
+function tr(es, en) { return L === 'en' ? en : es; }
+var NOTE_EN = {
+  'Lavanda': 'Lavender', 'Ciruela': 'Plum', 'Pimienta rosa': 'Pink pepper', 'Geranio': 'Geranium', 'Acorde de trufa': 'Truffle accord',
+  'Vetiver': 'Vetiver', 'Cedro': 'Cedar', 'Roble ahumado': 'Smoked oak', 'Durazno': 'Peach', 'Flor de cerezo': 'Cherry blossom',
+  'Piña': 'Pineapple', 'Pachulí': 'Patchouli', 'Almizcle': 'Musk', 'Mirabel': 'Mirabelle', 'Cacao': 'Cacao', 'Nuez moscada': 'Nutmeg',
+  'Davana': 'Davana', 'Vainilla bourbon': 'Bourbon vanilla', 'Ámbar': 'Amber', 'Orquídea': 'Orchid', 'Heliotropo': 'Heliotrope',
+  'Mandarina': 'Mandarin', 'Acorde gourmand': 'Gourmand accord', 'Frutas tropicales': 'Tropical fruits', 'Vainilla': 'Vanilla',
+  'Sándalo': 'Sandalwood', 'Menta': 'Mint', 'Salvia': 'Sage', 'Flor de azahar': 'Orange blossom', 'Tabaco': 'Tobacco', 'Benjuí': 'Benzoin',
+  'Láudano': 'Labdanum', 'Haba tonka': 'Tonka bean', 'Naranja': 'Orange', 'Bergamota': 'Bergamot', 'Limón': 'Lemon', 'Jengibre': 'Ginger',
+  'Enebro': 'Juniper', 'Hoja de violeta': 'Violet leaf', 'Cardamomo': 'Cardamom', 'Cipriol': 'Cypriol', 'Pomelo': 'Grapefruit', 'Iris': 'Iris',
+  'Cashmeran': 'Cashmeran', 'Naranja sanguina': 'Blood orange', 'Salvia esclarea': 'Clary sage', 'Bayas de enebro': 'Juniper berries',
+  'Cedro del Atlas': 'Atlas cedar', 'Caoba': 'Mahogany', 'Pimienta rosa ': 'Pink pepper'
+};
+function tn(list) { if (L !== 'en') return list; return list.split(', ').map(function (n) { return NOTE_EN[n] || n; }).join(', '); }
+var FAM_EN = { 'Todas': 'All', 'Árabes': 'Arabic', 'Dulce': 'Sweet', 'Fresca': 'Fresh', 'Aromática': 'Aromatic', 'Frutal': 'Fruity', 'Floral': 'Floral', 'Especiada': 'Spicy', 'Amaderada': 'Woody' };
+function fname(f) { return L === 'en' ? FAM_EN[f] : f; }
+var DEC_EN = { 'Oro': 'Gold', 'Plata': 'Silver', 'Negro': 'Black', 'Rojo': 'Red', 'Rosa': 'Pink', 'Azul': 'Blue', 'Morado': 'Purple' };
+function dname(n) { return L === 'en' ? DEC_EN[n] : n; }
+function alt(p) { return p.alt ? tr('Alternativa a ', 'Alternative to ') + p.alt : ''; }
+function bestChip(p, style) { if (p.off) return '<span class="agot"' + (style ? ' style="' + style + '"' : '') + '>' + tr('Agotado', 'Sold out') + '</span>'; return p.best ? '<span class="best"' + (style ? ' style="' + style + '"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>' + tr('Más vendido', 'Best seller') + '</span>' : ''; }
+
+var DEC = [
+  ['Oro', 'img/decant-oro.webp', 'linear-gradient(90deg,#7a5c2e,#e9d3a1 38%,#fff3d6 50%,#b8924f 70%,#6e5228)', '#3d3222'],
+  ['Plata', 'img/decant-plata.webp', 'linear-gradient(90deg,#5d6066,#d9dce1 38%,#ffffff 50%,#a7abb2 70%,#55585e)', '#2e2e31'],
+  ['Negro', 'img/decant-negro.webp', 'linear-gradient(90deg,#0a0a0a,#3a3a3c 40%,#707074 50%,#2a2a2c 70%,#080808)', '#2a2a2a'],
+  ['Rojo', 'img/decant-rojo.webp', 'linear-gradient(90deg,#5a1010,#c8302a 38%,#f08a80 50%,#9a1f1b 70%,#4a0d0d)', '#3c1514'],
+  ['Rosa', 'img/decant-rosa.webp', 'linear-gradient(90deg,#6b3552,#d68aa8 38%,#f6cfe0 50%,#b05f85 70%,#5c2c46)', '#3a2430'],
+  ['Azul', 'img/decant-azul.webp', 'linear-gradient(90deg,#0c2470,#3c6be0 38%,#9db8ff 50%,#2350c4 70%,#0a1d5a)', '#142240'],
+  ['Morado', 'img/decant-morado.webp', 'linear-gradient(90deg,#2c0b4a,#8a3fd0 38%,#d2a6ff 50%,#6a26a8 70%,#240940)', '#2a173a']
+].map(function (d) { return { name: d[0], src: d[1], metal: d[2], glow: d[3] }; });
+
+var P = [
+  { id: 'bad-boy-cobalt', brand: 'Carolina Herrera', name: 'Bad Boy Cobalt', price: 8, img: 'img/bad-boy-cobalt.webp', rec: 'Azul', arab: false, alt: '', g: 'h',
+    fams: ['Aromática', 'Amaderada', 'Especiada'], notes: 'Lavanda, Ciruela, Pimienta rosa',
+    pyr: [['Lavanda, Ciruela, Pimienta rosa'], ['Geranio, Acorde de trufa'], ['Vetiver, Cedro, Roble ahumado']] },
+  { id: 'burj-dubai', brand: 'Le Chameau', name: 'Burj Dubai', price: 5, img: 'img/burj-dubai.webp', rec: 'Morado', arab: true, alt: '', g: 'u',
+    fams: ['Frutal', 'Dulce'], notes: 'Durazno, Flor de cerezo, Piña',
+    pyr: [['Durazno, Flor de cerezo'], ['Piña'], ['Pachulí, Almizcle']] },
+  { id: 'asad-bourbon', brand: 'Lattafa', name: 'Asad Bourbon', price: 5, img: 'img/asad-bourbon.webp', rec: 'Oro', arab: true, alt: 'Azzaro The Most Wanted Intense', g: 'h', orig: { p: 115, ml: 100 },
+    fams: ['Dulce', 'Especiada', 'Aromática'], notes: 'Lavanda, Mirabel, Cacao',
+    pyr: [['Lavanda, Mirabel, Pimienta rosa'], ['Cacao, Nuez moscada, Davana'], ['Vainilla bourbon, Ámbar, Vetiver']] },
+  { id: 'yara', brand: 'Lattafa', name: 'Yara', price: 5, img: 'img/yara.webp', rec: 'Rosa', arab: true, alt: '', g: 'm',
+    fams: ['Dulce', 'Frutal', 'Floral'], notes: 'Orquídea, Heliotropo, Mandarina',
+    pyr: [['Orquídea, Heliotropo, Mandarina'], ['Acorde gourmand, Frutas tropicales'], ['Vainilla, Almizcle, Sándalo']] },
+  { id: 'the-kingdom', brand: 'Lattafa', name: 'The Kingdom', price: 5, img: 'img/the-kingdom.webp', rec: 'Oro', arab: true, alt: 'JPG Le Male Elixir', g: 'h', orig: { p: 152, ml: 125 },
+    fams: ['Dulce', 'Aromática'], notes: 'Lavanda, Menta, Vainilla',
+    pyr: [['Lavanda, Menta, Salvia'], ['Flor de azahar, Tabaco, Vainilla'], ['Benjuí, Láudano, Haba tonka']] },
+  { id: 'mega-odyssey', brand: 'Armaf', name: 'Mega Odyssey', price: 5, img: 'img/mega-odyssey.webp', rec: 'Negro', arab: true, alt: 'YSL Y Eau de Parfum', g: 'h', orig: { p: 170, ml: 100 },
+    fams: ['Fresca', 'Aromática', 'Frutal'], notes: 'Limón, Bergamota, Naranja',
+    pyr: [['Naranja, Bergamota, Limón, Jengibre, Menta'], ['Piña, Enebro, Salvia, Geranio'], ['Almizcle, Haba tonka, Cedro, Vetiver']] },
+  { id: 'million-gold-elixir', brand: 'Rabanne', name: 'Million Gold Elixir', price: 9, img: 'img/million-gold-elixir.webp', rec: 'Oro', arab: false, alt: '', g: 'h',
+    fams: ['Amaderada', 'Dulce', 'Especiada'], notes: 'Mandarina, Sándalo, Vainilla',
+    pyr: [['Mandarina, Bergamota, Hoja de violeta, Cardamomo'], ['Vainilla, Cedro, Benjuí, Láudano'], ['Sándalo, Cipriol, Pachulí']] },
+  { id: 'hawas-malibu', brand: 'Rasasi', name: 'Hawas Malibu', price: 5, img: 'img/hawas-malibu.webp', rec: 'Azul', arab: true, alt: 'JPG Le Beau Le Parfum', g: 'h', best: true, orig: { p: 169, ml: 125 }, vid: 'img/hawas-malibu.mp4', poster: 'img/hawas-malibu-video.jpg',
+    fams: ['Frutal', 'Fresca', 'Dulce'], notes: 'Piña, Naranja, Lavanda',
+    pyr: [['Piña, Naranja, Pomelo'], ['Iris, Ámbar, Lavanda'], ['Haba tonka, Almizcle, Pachulí, Cashmeran']] },
+  { id: 'legend-red', brand: 'Montblanc', name: 'Legend Red', price: 8, img: 'img/legend-red.webp', rec: 'Rojo', arab: false, alt: '', g: 'h',
+    fams: ['Amaderada', 'Fresca', 'Aromática'], notes: 'Naranja sanguina, Cardamomo, Cedro',
+    pyr: [['Naranja sanguina, Pomelo, Cardamomo'], ['Cedro, Salvia esclarea, Bayas de enebro'], ['Cedro del Atlas, Caoba, Haba tonka']] },
+  { id: 'suqraat', brand: 'Lattafa', name: 'Suqraat', price: 5, img: 'img/suqraat.webp', rec: 'Plata', arab: true, alt: 'Acqua di Giò Parfum', g: 'h', orig: { p: 182, ml: 100 },
+    fams: ['Fresca', 'Aromática'], notes: 'Bergamota, Jengibre, Lavanda',
+    pyr: [['Bergamota, Jengibre'], ['Lavanda, Hoja de violeta'], ['Almizcle, Sándalo, Ámbar']] }
+];
+
+/* availability and prices from the admin panel (datos.js) */
+(function () {
+  var D = window.SCENTIVE_DATOS && window.SCENTIVE_DATOS.perfumes;
+  if (!D) return;
+  P.forEach(function (p) { var d = D[p.id]; if (!d) return; if (d.enVenta === false) p.off = true; var pr = Number(d.precio); if (pr > 0 && pr < 1000) p.price = pr; });
+})();
+function live(p) { return p && !p.off; }
+function GL(g) { return { h: tr('Hombre', 'Men'), m: tr('Mujer', 'Women'), u: 'Unisex' }[g]; }
+function GL2(g) { return { h: tr('Para hombre', 'For men'), m: tr('Para mujer', 'For women'), u: 'Unisex' }[g]; }
+var FC = {
+  'Todas': ['#121212', '#f7f5f0', '#cfc7b9'], 'Árabes': ['#8f6524', '#f3e8d2', '#e2cfa8'], 'Dulce': ['#a8622e', '#f6e4d4', '#e8c6a8'],
+  'Fresca': ['#2f7d95', '#dcecf0', '#b4d5de'], 'Aromática': ['#6b5aa0', '#e8e3f2', '#cdc4e4'], 'Frutal': ['#b84a30', '#f8dfd6', '#efbcaa'],
+  'Floral': ['#4f7a3f', '#e1ebd8', '#bfd4b0'], 'Especiada': ['#a3402c', '#f4dbd3', '#e3b3a6'], 'Amaderada': ['#6e4f33', '#ece2d6', '#d3bfa8']
+};
+var ICONS = {
+  'Todas': '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+  'Árabes': '<path d="M5 21v-9.5C5 7.4 8.2 4.6 12 2.8c3.8 1.8 7 4.6 7 8.7V21"/><path d="M9.2 21v-6.2a2.8 2.8 0 0 1 5.6 0V21"/><path d="M3 21h18"/>',
+  'Dulce': '<circle cx="12" cy="12" r="4.3"/><path d="M8.1 10.1 3.6 7.4v9.2l4.5-2.7"/><path d="M15.9 10.1l4.5-2.7v9.2l-4.5-2.7"/><path d="M10.4 9.4c1 .9 1 4.3 0 5.2"/>',
+  'Fresca': '<path d="M12 3.2s6.2 6.6 6.2 11a6.2 6.2 0 0 1-12.4 0c0-4.4 6.2-11 6.2-11z"/><path d="M8.9 14.6a3.1 3.1 0 0 0 3 2.9"/>',
+  'Aromática': '<path d="M12 8v13"/><ellipse cx="12" cy="4.6" rx="1.5" ry="2.1"/><ellipse cx="9.6" cy="8.4" rx="1.4" ry="2" transform="rotate(-32 9.6 8.4)"/><ellipse cx="14.4" cy="8.4" rx="1.4" ry="2" transform="rotate(32 14.4 8.4)"/><ellipse cx="9.6" cy="12.6" rx="1.4" ry="2" transform="rotate(-32 9.6 12.6)"/><ellipse cx="14.4" cy="12.6" rx="1.4" ry="2" transform="rotate(32 14.4 12.6)"/>',
+  'Frutal': '<circle cx="7.8" cy="16.6" r="3.6"/><circle cx="16.4" cy="17.2" r="3.6"/><path d="M7.8 13c.6-4 2.8-7 6.4-9"/><path d="M16.4 13.6c-.2-3.8-.9-6.9-2.2-9.6"/><path d="M14.2 4c1.7-.4 3.7.2 4.8 1.7-1.9.6-3.8.1-4.8-1.7z"/>',
+  'Floral': '<circle cx="12" cy="8.6" r="1.7"/><circle cx="12" cy="5" r="2.2"/><circle cx="15.4" cy="7.5" r="2.2"/><circle cx="14.1" cy="11.5" r="2.2"/><circle cx="9.9" cy="11.5" r="2.2"/><circle cx="8.6" cy="7.5" r="2.2"/><path d="M12 13.8V21"/><path d="M12 18.2c-2.6.1-4.3-1.3-4.9-3.3 2.6-.1 4.3 1.3 4.9 3.3z"/>',
+  'Especiada': '<path d="M12 2.8l1.7 4.6 4.6-1.7-1.9 4.5 4.8 1.8-4.8 1.8 1.9 4.5-4.6-1.7L12 21.2l-1.7-4.6-4.6 1.7 1.9-4.5L2.8 12l4.8-1.8-1.9-4.5 4.6 1.7z"/><circle cx="12" cy="12" r="1.7"/>',
+  'Amaderada': '<circle cx="12" cy="12" r="8.6"/><path d="M12 6.8a5.2 5.2 0 1 1-5.2 5.2"/><path d="M12 9.6a2.4 2.4 0 1 1-2.4 2.4"/><path d="M12 3.4v3.2"/>'
+};
+function icon(f, size) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[f] || '') + '</svg>'; }
+function famDots(list) { return list.map(function (f) { return '<span style="display:inline-flex;vertical-align:-3px;margin-right:5px;color:' + FC[f][0] + '">' + icon(f, 13) + '</span>' + fname(f); }).join('&nbsp;&nbsp;&nbsp;'); }
+function fpill(f) { var c = FC[f]; return '<span class="fpill" style="--c:' + c[0] + ';--t:' + c[1] + ';--b:' + c[2] + '"><span class="ic">' + icon(f, 16) + '</span>' + fname(f) + '</span>'; }
+
+/* ---------- helpers ---------- */
+function $(id) { return document.getElementById(id); }
+function fmt(n) { return '$' + (Math.abs(n - Math.round(n)) < 0.001 ? String(Math.round(n)) : n.toFixed(2)); }
+function byId(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
+function recIdx(p) { for (var i = 0; i < DEC.length; i++) if (DEC[i].name === p.rec) return i; return 0; }
+function wa(text) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function route() { var h = location.hash.replace(/^#\/?/, '').split('/'); return { page: h[0] || 'inicio', arg: h[1] || '' }; }
+function ext(href) { return ' href="' + href + '" target="_blank" rel="noopener"'; }
+
+var S = { finish: 0, gen: 'todos', fam: 'Todas', sort: 'dest', color: null, qty: 1, added: false, copied: false, faq: 0, q: { step: 0 }, trio: [], cart: {} };
+try { S.cart = JSON.parse(localStorage.getItem('scentive-cart') || '{}') || {}; } catch (e) { S.cart = {}; }
+function save() { try { localStorage.setItem('scentive-cart', JSON.stringify(S.cart)); } catch (e) {} }
+
+/* ---------- menú y pie ---------- */
+function nav(page) {
+  var act = page === 'perfume' ? 'catalogo' : page;
+  var items = [['inicio', tr('Inicio', 'Home'), '#/'], ['catalogo', tr('Catálogo', 'Catalog'), '#/catalogo'], ['perfil', tr('Perfil olfativo', 'Scent profile'), '#/perfil'], ['pedir', tr('Cómo pedir', 'How to order'), '#/pedir']];
+  return '<div class="wrap nav"><a href="#/" class="logo" aria-label="Scentive">' +
+    '<img class="l-light" src="img/scentive-negro.webp" alt="Scentive"><img class="l-dark" src="img/scentive-oro.webp" alt="Scentive"></a>' +
+    '<nav class="nav-links" aria-label="' + tr('Principal', 'Main') + '">' +
+    items.map(function (n) { return '<a href="' + n[2] + '" data-nav="' + n[0] + '"' + (n[0] === act ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
+    '<a class="nav-cta"' + ext(IG_DM) + '>' + tr('Pedir por DM', 'Order via DM') + '</a>' +
+    '<span class="lang" role="group" aria-label="' + tr('Idioma', 'Language') + '">' +
+      '<button type="button" data-act="lang" data-v="es"' + (L === 'es' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' lang="es">ES</button>' +
+      '<button type="button" data-act="lang" data-v="en"' + (L === 'en' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' lang="en">EN</button></span>' +
+    '</nav></div>';
+}
+function footer() {
+  return '<div class="wrap foot-in"><img src="img/logo-oro.webp" alt="Scentive" style="width:clamp(160px,18vw,220px);height:auto">' +
+    '<p class="serif" style="font-style:italic;font-size:28px;color:#cfc8bb">' + tr('El lujo, en 5 ml.', 'Luxury, in 5 ml.') + '</p>' +
+    '<nav class="foot-links" aria-label="' + tr('Pie de página', 'Footer') + '"><a href="#/catalogo">' + tr('Catálogo', 'Catalog') + '</a><a href="#/perfil">' + tr('Perfil olfativo', 'Scent profile') + '</a><a href="#/pedir">' + tr('Cómo pedir', 'How to order') + '</a><a href="#/pedir/faq">' + tr('Preguntas frecuentes', 'FAQ') + '</a>' +
+    '<a' + ext(IG) + '>Instagram</a><a' + ext('https://wa.me/' + WA_NUM) + '>WhatsApp</a></nav>' +
+    '<div class="foot-bottom"><p>© 2026 Scentive · ' + tr('Panamá', 'Panama') + '</p><p>@scentive.pty · WhatsApp +507 6475-7253</p></div></div>';
+}
+
+/* ---------- inicio ---------- */
+function featuredList() {
+  var f = ['hawas-malibu', 'million-gold-elixir', 'yara'].map(byId).filter(live);
+  P.forEach(function (p) { if (f.length < 3 && live(p) && p.best && f.indexOf(p) < 0) f.push(p); });
+  P.forEach(function (p) { if (f.length < 3 && live(p) && f.indexOf(p) < 0) f.push(p); });
+  return f;
+}
+function soldOut(p) {
+  return '<div class="soldout"><p class="label">' + tr('Agotado por ahora', 'Sold out for now') + '</p>' +
+    '<p style="font-size:15px;line-height:1.6;color:#5f5a52">' + tr('Este decant no está disponible en este momento. Escríbenos y te avisamos apenas vuelva.', 'This decant isn’t available right now. Message us and we’ll let you know as soon as it’s back.') + '</p>' +
+    '<a class="btn btn-ink" style="align-self:flex-start"' + ext(wa(tr('Hola Scentive, avísenme cuando vuelva el decant de ', 'Hi Scentive, please let me know when the decant of ') + p.name + tr('.', ' is back.'))) + '>' + tr('Avísame cuando vuelva', 'Notify me when it’s back') + '</a></div>';
+}
+function home() {
+  var d = DEC[S.finish];
+  var names = P.filter(live).map(function (p) { return p.name; });
+  var marquee = names.concat(names).map(function (n) { return '<span>' + n + '<i></i></span>'; }).join('');
+  var featured = featuredList().map(function (p) {
+    return '<a href="#/perfume/' + p.id + '" class="card lift" style="gap:20px">' +
+      '<span class="panel" style="height:380px;margin:0">' + bestChip(p) + '<img class="zoom" src="' + p.img + '" alt="' + p.brand + ' ' + p.name + '" style="height:66%" loading="lazy"></span>' +
+      '<span style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><span style="display:flex;flex-direction:column;gap:6px">' +
+      '<span class="c-brand">' + p.brand + '</span><span class="c-name" style="font-size:30px">' + p.name + '</span><span class="c-notes" style="font-size:14px">' + tn(p.notes) + '</span></span>' +
+      '<span class="serif" style="font-size:28px">' + fmt(p.price) + '</span></span></a>';
+  }).join('');
+  var trio = S.trio.map(function (t, i) { return '<img src="' + t.src + '" alt="" class="float" style="height:' + ['200px', '260px', '220px'][i] + ';width:auto;animation-delay:' + ['-1s', '-3s', '-5s'][i] + '">'; }).join('');
+  return '<section class="hero"><div class="wrap hero-in">' +
+    '<div class="hero-txt">' +
+      '<p class="eyebrow up" style="color:#c9a467">' + tr('Decants de perfume · Panamá', 'Perfume decants · Panama') + '</p>' +
+      '<h1 class="up d1 hero-h">' + tr('El lujo,<br><em>en 5 ml.</em>', 'Luxury,<br><em>in 5 ml.</em>') + '</h1>' +
+      '<p class="up d2 hero-p">' + tr('Perfumes originales de diseñador y de casas árabes, decantados del frasco original a envases metálicos. Prueba una fragancia antes de comprar el frasco entero.',
+        'Original designer and Arabian-house perfumes, decanted from the original bottle into metal atomizers. Try a fragrance before buying the full bottle.') + '</p>' +
+      '<div class="up d3 row" style="padding-top:8px"><a class="btn btn-bone" href="#/catalogo">' + tr('Ver catálogo', 'See catalog') + '</a><a class="link" href="#/perfil">' + tr('Encuentra tu perfume', 'Find your perfume') + '</a></div>' +
+    '</div>' +
+    '<div class="hero-vis"><div class="stage" aria-hidden="true">' +
+      '<div class="glow" id="hglow" style="background:radial-gradient(closest-side,' + d.glow + ',rgba(11,11,11,0))"></div><div class="shadow"></div>' +
+      '<div class="float hero-dec" id="hdec">' + DEC.map(function (x, i) { return '<img src="' + x.src + '" alt=""' + (i === S.finish ? ' class="on"' : '') + '>'; }).join('') + '<div class="sheen"></div></div>' +
+    '</div>' +
+    '<p class="eyebrow" id="hname" style="color:#b8b2a7;font-size:11px">' + tr('Tu decant · ', 'Your decant · ') + dname(d.name) + '</p>' +
+    '<div class="swatches" id="hsw" role="group" aria-label="' + tr('Elige el color del decant', 'Choose your decant color') + '">' +
+      DEC.map(function (x, i) { return '<button type="button" class="sw' + (i === S.finish ? ' on' : '') + '" data-act="finish" data-v="' + i + '" aria-label="Decant ' + dname(x.name) + '" aria-pressed="' + (i === S.finish) + '"><span style="background:' + x.metal + '"></span></button>'; }).join('') +
+    '</div></div></div>' +
+    '<div class="marquee" aria-hidden="true"><div class="mq">' + marquee + '</div></div></section>' +
+
+    '<section class="wrap sec"><div class="head-row" style="margin-bottom:64px"><h2 class="h-sec" style="max-width:680px">' + tr('Una fragancia nueva, sin comprar el frasco entero.', 'A new fragrance, without buying the full bottle.') + '</h2><p class="eyebrow">' + tr('Cómo funciona', 'How it works') + '</p></div>' +
+    '<div class="steps">' +
+      '<div class="step"><span>01</span><h3>' + tr('Elige', 'Choose') + '</h3><p>' + tr('Explora el catálogo o haz el test de perfil olfativo para saber por dónde empezar.', 'Browse the catalog or take the scent profile quiz to know where to start.') + '</p></div>' +
+      '<div class="step"><span>02</span><h3>' + tr('Decantamos', 'We decant') + '</h3><p>' + tr('Tomamos tu porción directamente del frasco original, sin diluir ni mezclar.', 'We take your portion straight from the original bottle, never diluted or mixed.') + '</p></div>' +
+      '<div class="step"><span>03</span><h3>' + tr('Recibe', 'Receive') + '</h3><p>' + tr('Retira o recibe tu pedido en Panamá en tu decant Scentive. El envío se paga aparte.', 'Pick up or receive your order in Panama in your Scentive decant. Shipping is paid separately.') + '</p></div>' +
+    '</div></section>' +
+
+    '<section style="border-top:1px solid #ddd6ca"><div class="wrap sec"><div class="head-row"><div><p class="eyebrow" style="margin-bottom:16px">' + tr('Selección', 'Selection') + '</p><h2 class="h-sec">' + tr('Para empezar', 'Where to start') + '</h2></div>' +
+    '<a class="link" href="#/catalogo">' + tr('Ver todo el catálogo', 'See the full catalog') + '</a></div><div class="grid3">' + featured + '</div></div></section>' +
+
+    '<section style="padding:0 24px 120px"><div style="max-width:1192px;margin:0 auto;background:#0b0b0b;color:#f3f0ea;border-radius:4px;padding:clamp(40px,6vw,72px) clamp(24px,5vw,72px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px;overflow:hidden">' +
+      '<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px"><p class="eyebrow" style="color:#c9a467">' + tr('Perfil olfativo', 'Scent profile') + '</p>' +
+      '<h2 style="font-size:clamp(36px,4.4vw,60px);line-height:1.04">' + tr('¿No sabes por dónde empezar? Cuatro preguntas y te decimos.', 'Not sure where to start? Four questions and we’ll tell you.') + '</h2>' +
+      '<a class="btn btn-bone" href="#/perfil">' + tr('Hacer el test', 'Take the quiz') + '</a></div>' +
+      '<div aria-hidden="true" style="flex:0 1 320px;height:300px;display:flex;align-items:center;justify-content:center;gap:18px">' + trio + '</div>' +
+    '</div></section>';
+}
+function setFinish(i) {
+  S.finish = i;
+  var imgs = $('hdec').querySelectorAll('img');
+  for (var k = 0; k < imgs.length; k++) imgs[k].className = k === i ? 'on' : '';
+  var sws = $('hsw').querySelectorAll('.sw');
+  for (var j = 0; j < sws.length; j++) { sws[j].className = 'sw' + (j === i ? ' on' : ''); sws[j].setAttribute('aria-pressed', j === i); }
+  $('hname').textContent = tr('Tu decant · ', 'Your decant · ') + dname(DEC[i].name);
+  $('hglow').style.background = 'radial-gradient(closest-side,' + DEC[i].glow + ',rgba(11,11,11,0))';
+}
+
+/* ---------- catálogo ---------- */
+var FAMS = ['Todas', 'Árabes', 'Dulce', 'Fresca', 'Aromática', 'Frutal', 'Floral', 'Especiada', 'Amaderada'];
+function filtered() {
+  var list = P.filter(function (p) {
+    var okG = S.gen === 'todos' || p.g === S.gen || p.g === 'u';
+    var okF = S.fam === 'Todas' || (S.fam === 'Árabes' ? p.arab : p.fams.indexOf(S.fam) > -1);
+    return okG && okF;
+  });
+  if (S.sort === 'dest') list = list.slice().sort(function (a, b) { return (b.best ? 1 : 0) - (a.best ? 1 : 0); });
+  if (S.sort === 'asc') list = list.slice().sort(function (a, b) { return a.price - b.price; });
+  if (S.sort === 'desc') list = list.slice().sort(function (a, b) { return b.price - a.price; });
+  return list.filter(live).concat(list.filter(function (p) { return p.off; }));
+}
+function card(p, i) {
+  return '<div class="up" style="animation-delay:' + (i * 0.06) + 's"><a class="card lift' + (p.off ? ' off' : '') + '" href="#/perfume/' + p.id + '" aria-label="' + tr('Ver ', 'View ') + p.brand + ' ' + p.name + (p.off ? tr(', agotado', ', sold out') : '') + '">' +
+    '<span class="panel" style="height:290px"><span class="fam">' + famDots(p.fams.slice(0, 2)) + '</span><span class="gen">' + GL(p.g) + '</span>' + (p.arab ? '<span class="badge">' + tr('Árabe', 'Arabic') + '</span>' : '') + bestChip(p) +
+    '<img class="zoom" src="' + p.img + '" alt="" style="height:64%" loading="lazy"></span>' +
+    '<span class="c-brand">' + p.brand + '</span><span class="c-name">' + p.name + '</span><span class="c-notes">' + tn(p.notes) + '</span>' +
+    (p.alt ? '<span class="c-tag">' + alt(p) + '</span>' : '') +
+    '<span class="c-foot"><span class="serif" style="font-size:26px">' + fmt(p.price) + '</span><span class="c-ver">' + (p.off ? tr('Agotado', 'Sold out') : tr('Ver', 'View')) + '</span></span></a></div>';
+}
+function tools() {
+  var gens = [['todos', tr('Todos', 'All')], ['h', tr('Hombre', 'Men')], ['m', tr('Mujer', 'Women')]];
+  return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;width:100%"><span class="muted" style="font-size:13px">' + tr('Para:', 'For:') + '</span><div class="seg" role="group" aria-label="' + tr('Filtrar por hombre o mujer', 'Filter by men or women') + '">' +
+    gens.map(function (g) { return '<button type="button"' + (g[0] === S.gen ? ' class="on"' : '') + ' data-act="gen" data-v="' + g[0] + '" aria-pressed="' + (g[0] === S.gen) + '">' + g[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div class="chips" role="group" aria-label="' + tr('Filtrar por familia', 'Filter by family') + '">' +
+    FAMS.map(function (f) { var c = FC[f]; return '<button type="button" class="chip' + (f === S.fam ? ' on' : '') + '" style="--c:' + c[0] + ';--t:' + c[1] + ';--b:' + c[2] + '" data-act="fam" data-v="' + f + '" aria-pressed="' + (f === S.fam) + '"><span class="ic">' + icon(f, 19) + '</span>' + fname(f) + '</button>'; }).join('') +
+    '</div><div class="sorts" role="group" aria-label="' + tr('Ordenar', 'Sort') + '"><span class="muted">' + tr('Ordenar:', 'Sort:') + '</span>' +
+    [['dest', tr('Destacados', 'Featured')], ['asc', tr('Precio: menor', 'Price: low')], ['desc', tr('Precio: mayor', 'Price: high')]].map(function (s) { return '<button type="button"' + (s[0] === S.sort ? ' class="on"' : '') + ' data-act="sort" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') +
+    '</div>';
+}
+function countLabel(n) { return n + (n === 1 ? tr(' fragancia', ' fragrance') : tr(' fragancias', ' fragrances')) + tr(' · Decants de 5 ml · 10 ml muy pronto', ' · 5 ml decants · 10 ml coming soon'); }
+function gridHtml(list) {
+  if (list.length) return list.map(card).join('');
+  return '<div class="empty"><p class="serif" style="font-size:30px;color:#121212">' + tr('Todavía no tenemos fragancias con esa combinación.', 'We don’t have fragrances with that combination yet.') + '</p>' +
+    '<p>' + tr('Prueba otra familia o escríbenos: te avisamos cuando llegue algo así.', 'Try another family or message us: we’ll let you know when something like it arrives.') + '</p><button type="button" class="link" data-act="resetf">' + tr('Ver todas', 'See all') + '</button></div>';
+}
+function catalog() {
+  var list = filtered();
+  return '<section class="wrap" style="padding-top:72px;padding-bottom:120px">' +
+    '<div class="up head-row" style="margin-bottom:48px"><div><p class="eyebrow" style="margin-bottom:16px">' + tr('Archivo de fragancias', 'Fragrance archive') + '</p><h1 style="font-size:clamp(56px,7vw,96px);line-height:.95">' + tr('Catálogo', 'Catalog') + '</h1></div>' +
+    '<p class="muted" id="count" style="font-size:14px">' + countLabel(list.length) + '</p></div>' +
+    '<div class="toolbar" id="tools">' + tools() + '</div>' +
+    '<div class="grid" id="grid">' + gridHtml(list) + '</div></section>';
+}
+function updCatalog() { var list = filtered(); $('tools').innerHTML = tools(); $('grid').innerHTML = gridHtml(list); $('count').textContent = countLabel(list.length); }
+
+/* ---------- ficha de perfume ---------- */
+function curColor(p) { return S.color == null ? recIdx(p) : S.color; }
+function decantStrip(p) {
+  var d = DEC[curColor(p)];
+  return '<img src="' + d.src + '" alt="Decant Scentive ' + dname(d.name) + '"><p class="small" style="font-size:14px">' +
+    tr('Lo recibes en tu decant Scentive color <strong style="color:#121212;font-weight:500">' + d.name.toLowerCase() + '</strong>, de 5 ml, en envase metálico.',
+       'You’ll receive it in your <strong style="color:#121212;font-weight:500">' + dname(d.name).toLowerCase() + '</strong> Scentive decant, 5 ml, in a metal atomizer.') + '</p>';
+}
+function pinfo(p) {
+  var r = recIdx(p), ci = curColor(p), custom = ci !== r;
+  var unit = p.price + (custom ? EXTRA : 0);
+  var lbl = [tr('Salida', 'Top'), tr('Corazón', 'Heart'), tr('Fondo', 'Base')];
+  return '<div style="display:flex;flex-direction:column;gap:12px"><p class="eyebrow">' + p.brand + (p.arab ? tr(' · Casa árabe', ' · Arabian house') : '') + '</p>' +
+    '<h1 class="p-name">' + p.name + '</h1>' + (p.alt ? '<p class="serif" style="font-style:italic;font-size:22px;color:#5f5a52">' + alt(p) + '</p>' : '') + bestChip(p, 'position:static;align-self:flex-start') + '</div>' +
+    (p.orig ? '<div style="display:flex;flex-direction:column;gap:10px"><div class="cmp" role="group" aria-label="' + tr('Comparación de precio', 'Price comparison') + '">' +
+      '<div><span class="label">' + tr('Original', 'Original') + '</span><span style="font-size:13px;color:#5f5a52;line-height:1.35">' + p.alt + '</span><span class="serif" style="margin-top:6px">' + fmt(p.orig.p) + '</span><span class="small">' + tr('Frasco de ', 'Bottle, ') + p.orig.ml + ' ml</span></div>' +
+      '<span class="vs" aria-hidden="true">vs</span>' +
+      '<div class="mine"><span class="label">' + tr('Tu decant', 'Your decant') + '</span><span style="font-size:13px;color:#5f5a52;line-height:1.35">' + p.name + ' · ' + p.brand + '</span><span class="serif" style="margin-top:6px">' + fmt(p.price) + '</span><span class="small">5 ml</span></div></div>' +
+      '<p class="small">' + tr('Prueba el estilo de ' + p.alt + ' por ' + fmt(p.price) + '. Precio del original: precio de lista en tiendas oficiales de EE. UU., dic. 2026.', 'Try the style of ' + p.alt + ' for ' + fmt(p.price) + '. Original price: list price at official US retailers, Dec 2026.') + '</p></div>' : '') +
+    '<div class="blk"><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="gpill">' + GL2(p.g) + '</span>' + p.fams.map(fpill).join('') + '</div><div class="pyr">' +
+      p.pyr.map(function (x, i) { return '<div><span class="label">' + lbl[i] + '</span><span>' + tn(x[0]) + '</span></div>'; }).join('') + '</div></div>' +
+    (p.off ? soldOut(p) : '<div class="blk" style="gap:14px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">' +
+      '<p class="label">' + tr('Color de tu decant · ', 'Your decant color · ') + '<span style="color:#121212">' + dname(DEC[ci].name) + '</span></p>' +
+      '<p style="font-size:13px;color:' + (custom ? '#121212' : '#5f5a52') + '">' + (custom ? tr('Color a elección · +$0.50', 'Custom color · +$0.50') : tr('Recomendado · incluido', 'Recommended · included')) + '</p></div>' +
+      '<div class="dcs" role="group" aria-label="' + tr('Color del decant', 'Decant color') + '">' +
+      DEC.map(function (d, i) {
+        return '<button type="button" class="dc' + (i === ci ? ' on' : '') + '" data-act="color" data-v="' + i + '" aria-pressed="' + (i === ci) + '" aria-label="Decant ' + dname(d.name) + (i === r ? tr(', recomendado, incluido', ', recommended, included') : tr(', 50 centavos adicionales', ', 50 cents extra')) + '">' +
+          '<img src="' + d.src + '" alt="">' + (i === r ? '<span class="rec" aria-hidden="true"></span>' : '') + '</button>';
+      }).join('') + '</div>' +
+      '<p class="small">' + tr('El punto dorado marca el color recomendado para esta fragancia, que va incluido. Si prefieres otro color, son $0.50 adicionales por decant.',
+        'The gold dot marks the recommended color for this fragrance, which is included. If you prefer another color, it’s $0.50 extra per decant.') + '</p></div>' +
+    '<div style="display:flex;flex-direction:column;gap:12px"><p class="label">' + tr('Tamaño', 'Size') + '</p><div style="display:flex;flex-wrap:wrap;gap:8px">' +
+      '<button type="button" class="pill" aria-pressed="true">5 ml · ' + fmt(p.price) + '</button><button type="button" class="pill off" disabled>10 ml · ' + tr('Próximamente', 'Coming soon') + '</button></div></div>' +
+    '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><div class="qty"><button type="button" data-act="dec" aria-label="' + tr('Quitar uno', 'Remove one') + '">−</button><span aria-live="polite">' + S.qty + '</span><button type="button" data-act="inc" aria-label="' + tr('Añadir uno', 'Add one') + '">+</button></div>' +
+      '<button type="button" class="btn btn-ink" data-act="add" style="flex:1 1 240px">' + tr('Añadir al pedido · ', 'Add to order · ') + fmt(unit * S.qty) + '</button></div>' +
+    '<p class="small">' + tr('Envío no incluido: se paga aparte según tu zona. Pagas con Yappy, efectivo o transferencia bancaria.', 'Shipping not included: paid separately depending on your area. Pay with Yappy, cash or bank transfer.') + '</p>' +
+    (S.added ? '<p class="up" role="status" style="font-size:14px">' + tr('Añadido a tu pedido. Puedes seguir eligiendo o enviarlo desde la barra de abajo.', 'Added to your order. Keep browsing or send it from the bar below.') + '</p>' : '')) +
+    '<a' + ext(wa(tr('Hola Scentive, tengo una pregunta sobre el decant de ', 'Hi Scentive, I have a question about the decant of ') + p.name + '.')) + ' style="align-self:flex-start;font-size:13px;padding:12px 0;text-underline-offset:5px">' + tr('¿Dudas? Pregúntanos por WhatsApp', 'Questions? Ask us on WhatsApp') + '</a>';
+}
+function product(id) {
+  var p = byId(id);
+  if (!p) return catalog();
+  var rel = P.filter(function (x) { return x.id !== p.id && live(x) && x.fams.some(function (f) { return p.fams.indexOf(f) > -1; }); });
+  rel = rel.concat(P.filter(function (x) { return x.id !== p.id && live(x) && rel.indexOf(x) < 0; })).slice(0, 4);
+  return '<section class="wrap" style="padding-top:32px;padding-bottom:120px"><a class="link plain" href="#/catalogo">' + tr('← Volver al catálogo', '← Back to catalog') + '</a>' +
+    '<div class="up p-grid"><div class="p-left"><div class="p-stage"><div class="glow" aria-hidden="true"></div><img class="float" src="' + p.img + '" alt="' + p.brand + ' ' + p.name + '"></div>' +
+    '<div class="p-decant" id="pdecant">' + decantStrip(p) + '</div></div>' +
+    '<div class="p-right" id="pinfo">' + pinfo(p) + '</div></div>' +
+    (p.vid ? '<div class="pvid up"><video src="' + p.vid + '" poster="' + p.poster + '" autoplay muted loop playsinline preload="metadata" aria-label="' + tr('Video de ', 'Video of ') + p.name + '"></video>' +
+      '<div class="txt"><p class="eyebrow">' + tr('En video', 'On video') + '</p><h2 style="font-size:clamp(40px,5vw,60px);line-height:1">' + p.name + '</h2>' +
+      '<p class="muted" style="font-size:16px;line-height:1.7">' + tr('Notas de ', 'Notes of ') + tn(p.notes).toLowerCase() + tr(' y haba tonka. ', ' and tonka bean. ') + alt(p) + '.</p>' +
+      '<a class="link plain" style="align-self:flex-start;text-decoration:underline;text-underline-offset:6px"' + (p.off ? ext(wa(tr('Hola Scentive, avísenme cuando vuelva el decant de ', 'Hi Scentive, please let me know when the decant of ') + p.name + tr('.', ' is back.'))) + '>' + tr('Avísame cuando vuelva', 'Notify me when it’s back') : ext(wa(tr('Hola Scentive, quiero pedir el decant de ', 'Hi Scentive, I’d like to order the decant of ') + p.name + '.')) + '>' + tr('Pedir por WhatsApp', 'Order on WhatsApp')) + '</a></div></div>' : '') +
+    '<div style="margin-top:112px"><h2 style="font-size:44px;margin-bottom:32px">' + tr('También te puede gustar', 'You may also like') + '</h2><div class="grid">' + rel.map(card).join('') + '</div></div></section>';
+}
+function updProduct() { var p = byId(route().arg); if (!p) return; $('pinfo').innerHTML = pinfo(p); $('pdecant').innerHTML = decantStrip(p); }
+function addToCart() {
+  var p = byId(route().arg); if (!p || p.off) return;
+  var key = p.id + '|' + curColor(p);
+  S.cart[key] = (S.cart[key] || 0) + S.qty;
+  save(); S.added = true; S.copied = false; updProduct(); renderCart();
+}
+
+/* ---------- pedido ---------- */
+function cartItems() {
+  return Object.keys(S.cart).filter(function (k) { return S.cart[k] > 0 && live(byId(k.split('|')[0])); }).map(function (k) {
+    var parts = k.split('|'), p = byId(parts[0]), ci = Number(parts[1]) || 0, cust = ci !== recIdx(p);
+    return { name: p.name, q: S.cart[k], unit: p.price + (cust ? EXTRA : 0), color: dname(DEC[ci].name), cust: cust };
+  });
+}
+function cartMsg(items, total) {
+  return tr('Hola Scentive, quiero pedir: ', 'Hi Scentive, I’d like to order: ') +
+    items.map(function (i) { return i.q + ' × ' + i.name + ' (5 ml, ' + tr('decant ' + i.color, i.color + ' decant') + (i.cust ? tr(', color a elección +$0.50', ', custom color +$0.50') : '') + ')'; }).join(', ') +
+    tr('. Total: ', '. Total: ') + fmt(total) + tr(' + envío.', ' + shipping.');
+}
+function renderCart() {
+  var items = cartItems(), bar = $('cartbar');
+  if (!items.length) { bar.innerHTML = ''; document.body.style.paddingBottom = ''; return; }
+  var count = 0, total = 0;
+  items.forEach(function (i) { count += i.q; total += i.unit * i.q; });
+  var msg = cartMsg(items, total);
+  bar.innerHTML = '<div class="cart-in"><div class="cart-txt"><p class="cart-k">' + tr('Tu pedido · ', 'Your order · ') + count + (count === 1 ? ' decant' : ' decants') + ' · ' + fmt(total) + tr(' + envío', ' + shipping') + '</p>' +
+    '<p style="font-size:14px;line-height:1.5">' + items.map(function (i) { return i.q + ' × ' + i.name + ' (' + i.color + (i.cust ? ' +$0.50' : '') + ')'; }).join(', ') + '</p>' +
+    '<p style="font-size:12px;color:#b8b2a7">' + tr('Envío no incluido · Pago con Yappy, efectivo o transferencia', 'Shipping not included · Pay with Yappy, cash or transfer') + '</p></div>' +
+    '<div class="cart-act"><button type="button" class="c-clear" data-act="clear">' + tr('Vaciar', 'Clear') + '</button>' +
+    '<button type="button" class="c-line" data-act="copy">' + (S.copied ? tr('Mensaje copiado', 'Message copied') : tr('Copiar mensaje', 'Copy message')) + '</button>' +
+    '<a class="c-line"' + ext(IG_DM) + '>Instagram</a>' +
+    '<a class="btn btn-bone"' + ext(wa(msg)) + ' style="min-height:46px;padding:0 22px">' + tr('Enviar por WhatsApp', 'Send via WhatsApp') + '</a></div></div>';
+  bar.setAttribute('data-msg', msg);
+  document.body.style.paddingBottom = (bar.offsetHeight + 32) + 'px';
+}
+function copyMsg() {
+  var msg = $('cartbar').getAttribute('data-msg') || '';
+  try { navigator.clipboard.writeText(msg).then(function () { S.copied = true; renderCart(); }, function () {}); } catch (e) {}
+}
+
+/* ---------- perfil olfativo ---------- */
+function QS(st) {
+  return {
+    1: { k: 'g', kicker: tr('Pregunta 1 de 4', 'Question 1 of 4'), title: tr('¿Para quién es?', 'Who is it for?'), opts: [['m', tr('Para mujer', 'For women'), tr('Fragancias femeninas y unisex', 'Feminine and unisex fragrances')], ['h', tr('Para hombre', 'For men'), tr('Fragancias masculinas y unisex', 'Masculine and unisex fragrances')], ['u', tr('Me da igual', 'Doesn’t matter'), tr('Muéstrame todas', 'Show me all')]] },
+    2: { k: 'mom', kicker: tr('Pregunta 2 de 4', 'Question 2 of 4'), title: tr('¿Cuándo la vas a usar?', 'When will you wear it?'), opts: [['dia', tr('De día', 'By day'), tr('Oficina, universidad y el calor de Panamá', 'Office, university and the Panama heat')], ['noche', tr('De noche', 'At night'), tr('Salidas, cenas y eventos', 'Going out, dinners and events')], ['siempre', tr('Siempre', 'Always'), tr('Una que funcione para todo', 'One that works for everything')]] },
+    3: { k: 'fam', kicker: tr('Pregunta 3 de 4', 'Question 3 of 4'), title: tr('¿Qué te atrae más?', 'What draws you most?'), opts: [['Fresca', tr('Fresca', 'Fresh'), tr('Cítricos, menta, aire limpio', 'Citrus, mint, clean air')], ['Dulce', tr('Dulce', 'Sweet'), tr('Frutas, vainilla, cacao', 'Fruit, vanilla, cacao')], ['Floral', tr('Floral o frutal', 'Floral or fruity'), tr('Flores, frutas y un toque dulce', 'Flowers, fruit and a sweet touch')], ['Intensa', tr('Intensa', 'Intense'), tr('Maderas y especias', 'Woods and spices')]] },
+    4: { k: 'n', kicker: tr('Pregunta 4 de 4', 'Question 4 of 4'), title: tr('¿Cuántas quieres probar?', 'How many do you want to try?'), opts: [['1', tr('Una', 'One'), tr('Para ir a la segura', 'To play it safe')], ['3', tr('Tres', 'Three'), tr('Un trío para comparar', 'A trio to compare')], ['5', tr('Cinco', 'Five'), tr('La experiencia completa', 'The full experience')]] }
+  }[st];
+}
+function qbody() {
+  var q = S.q, st = q.step;
+  if (st === 0) {
+    var trio = S.trio.map(function (t, i) { return '<img src="' + t.src + '" alt="" class="float" style="height:' + ['200px', '260px', '220px'][i] + ';width:auto;animation-delay:' + ['-1s', '-3s', '-5s'][i] + '">'; }).join('');
+    return '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px">' +
+      '<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px">' +
+      '<p class="eyebrow up">' + tr('Perfil olfativo', 'Scent profile') + '</p><h1 class="up d1" style="font-size:clamp(52px,7vw,92px);line-height:.95">' + tr('Cuatro preguntas.<br><em>Tus fragancias.</em>', 'Four questions.<br><em>Your fragrances.</em>') + '</h1>' +
+      '<p class="up d2" style="max-width:460px;font-size:17px;line-height:1.7;color:#5f5a52">' + tr('Cuéntanos cuándo y cómo te gusta oler, y te recomendamos los decants del catálogo que van contigo.', 'Tell us when and how you like to smell, and we’ll recommend the decants from our catalog that suit you.') + '</p>' +
+      '<button type="button" class="btn btn-ink up d2" data-act="qstart">' + tr('Empezar', 'Start') + '</button></div>' +
+      '<div aria-hidden="true" style="flex:0 1 300px;height:320px;display:flex;align-items:center;justify-content:center;gap:20px">' + trio + '</div></div>';
+  }
+  if (st <= 4) {
+    var Q = QS(st), Lt = ['A', 'B', 'C', 'D'];
+    return '<div style="display:flex;flex-direction:column;gap:40px"><div class="up" style="display:flex;flex-direction:column;gap:16px"><p class="eyebrow">' + Q.kicker + '</p>' +
+      '<h2 style="font-size:clamp(40px,5vw,68px);line-height:1">' + Q.title + '</h2></div><div class="opts">' +
+      Q.opts.map(function (o, i) { return '<button type="button" class="opt up" style="animation-delay:' + (0.1 + i * 0.07) + 's" data-act="qpick" data-k="' + Q.k + '" data-v="' + o[0] + '"><b>' + Lt[i] + '</b><strong>' + o[1] + '</strong><small>' + o[2] + '</small></button>'; }).join('') +
+      '</div>' + (st > 1 ? '<button type="button" class="link plain muted" data-act="qback" style="align-self:flex-start">' + tr('← Atrás', '← Back') + '</button>' : '') + '</div>';
+  }
+  var WANT = { Fresca: ['Fresca'], Dulce: ['Dulce'], Floral: ['Floral', 'Frutal'], Intensa: ['Amaderada', 'Especiada'] }[q.fam] || [];
+  var pool = P.filter(function (p) { return live(p) && (!q.g || q.g === 'u' || p.g === q.g || p.g === 'u'); });
+  var wantN = Number(q.n) || 3;
+  var picks = pool.map(function (p, idx) {
+    var score = 0;
+    p.fams.forEach(function (f, k) { if (WANT.indexOf(f) > -1) score += k === 0 ? 3 : 2; });
+    if (q.mom === 'dia' && p.fams.some(function (f) { return ['Fresca', 'Frutal', 'Floral', 'Aromática'].indexOf(f) > -1; })) score += 1;
+    if (q.mom === 'noche' && p.fams.some(function (f) { return ['Dulce', 'Amaderada', 'Especiada'].indexOf(f) > -1; })) score += 1;
+    return { p: p, score: score, idx: idx };
+  }).sort(function (a, b) { return b.score - a.score || a.idx - b.idx; }).slice(0, wantN).map(function (x) { return x.p; });
+  var shortNote = picks.length < wantN ? tr(' Por ahora tenemos ' + pool.length + (pool.length === 1 ? ' fragancia ' : ' fragancias ') + (q.g === 'm' ? 'para mujer' : 'para hombre') + '; pronto llegan más.',
+    ' For now we have ' + pool.length + (pool.length === 1 ? ' fragrance ' : ' fragrances ') + (q.g === 'm' ? 'for women' : 'for men') + '; more coming soon.') : '';
+  var famT = { Fresca: tr('Fresca', 'Fresh'), Dulce: tr('Dulce', 'Sweet'), Floral: tr('Floral y frutal', 'Floral and fruity'), Intensa: tr('Intensa', 'Intense') }[q.fam] || '';
+  var momT = { dia: tr('para el día', 'for daytime'), noche: tr('para la noche', 'for nighttime'), siempre: tr('para todo momento', 'for any moment') }[q.mom] || '';
+  var msg = tr('Hola Scentive, hice el test de perfil olfativo y quiero pedir: ', 'Hi Scentive, I took the scent profile quiz and I’d like to order: ') + picks.map(function (p) { return p.name; }).join(', ') + '.';
+  return '<div style="display:flex;flex-direction:column;gap:40px"><div class="up" style="display:flex;flex-direction:column;gap:16px"><p class="eyebrow">' + tr('Tu perfil', 'Your profile') + '</p>' +
+    '<h2 style="font-size:clamp(44px,6vw,80px);line-height:.98">' + famT + ', ' + momT + '.</h2>' +
+    '<p class="muted" style="font-size:16px">' + (picks.length === 1 ? tr('Tu decant ideal para empezar.', 'Your ideal decant to start.') : tr('Tus ' + picks.length + ' decants para empezar.', 'Your ' + picks.length + ' decants to start.')) + shortNote + '</p></div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:24px 16px">' +
+    picks.map(function (p, i) {
+      return '<a href="#/perfume/' + p.id + '" class="card up" style="animation-delay:' + (0.15 + i * 0.08) + 's"><span class="panel" style="height:240px"><img src="' + p.img + '" alt="' + p.brand + ' ' + p.name + '" style="height:64%"></span>' +
+        '<span class="c-brand">' + p.brand + '</span><span class="c-name" style="font-size:26px">' + p.name + '</span><span class="c-notes">' + tn(p.notes) + ' · ' + fmt(p.price) + '</span>' +
+        (p.alt ? '<span class="c-tag">' + alt(p) + '</span>' : '') + '</a>';
+    }).join('') + '</div>' +
+    '<div class="row" style="gap:12px 28px"><a class="btn btn-ink"' + ext(wa(msg)) + '>' + tr('Pedir por WhatsApp', 'Order on WhatsApp') + '</a><a class="link plain" href="#/catalogo" style="text-decoration:underline;text-underline-offset:6px">' + tr('Ver catálogo', 'See catalog') + '</a>' +
+    '<button type="button" class="link plain muted" data-act="qreset">' + tr('Repetir el test', 'Retake the quiz') + '</button></div></div>';
+}
+function quiz() {
+  return '<section class="wrap" style="max-width:1000px;padding-top:72px;padding-bottom:120px;min-height:640px"><div class="prog" aria-hidden="true"><div id="qprog" style="width:' + (Math.min(S.q.step, 5) / 5 * 100) + '%"></div></div>' +
+    '<div id="qbody">' + qbody() + '</div></section>';
+}
+function updQuiz() { $('qprog').style.width = (Math.min(S.q.step, 5) / 5 * 100) + '%'; $('qbody').innerHTML = qbody(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ---------- cómo pedir ---------- */
+function FAQ() {
+  return [
+    [tr('¿Los perfumes son originales?', 'Are the perfumes original?'), tr('Sí. Cada decant sale directamente del frasco original de la marca, sin diluir ni mezclar.', 'Yes. Every decant comes straight from the brand’s original bottle, never diluted or mixed.')],
+    [tr('¿Qué es un decant?', 'What is a decant?'), tr('Una porción de un perfume pasada de su frasco original a un envase más pequeño. Te deja usar la fragancia varios días antes de decidir si quieres el frasco completo.', 'A portion of a perfume transferred from its original bottle into a smaller atomizer. It lets you wear the fragrance for several days before deciding if you want the full bottle.')],
+    [tr('¿Qué tamaños tienen?', 'What sizes do you have?'), tr('Decants de 5 ml en envases metálicos de colores. Muy pronto, también de 10 ml.', '5 ml decants in colored metal atomizers. 10 ml coming soon.')],
+    [tr('¿Cuánto me dura un decant de 5 ml?', 'How long does a 5 ml decant last?'), tr('Alrededor de 50 a 70 atomizaciones. Si usas 2 o 3 al día, te dura varias semanas.', 'Around 50 to 70 sprays. At 2 or 3 sprays a day, it lasts several weeks.')],
+    [tr('¿Puedo elegir el color de mi decant?', 'Can I choose my decant color?'), tr('Sí. Cada fragancia trae un color recomendado que va incluido. Si prefieres otro de nuestros colores, son $0.50 adicionales por decant.', 'Yes. Each fragrance comes with a recommended color that’s included. If you’d rather have another of our colors, it’s $0.50 extra per decant.')],
+    [tr('¿Qué significa «Alternativa a…»?', 'What does “Alternative to…” mean?'), tr('Algunas fragancias de casas árabes tienen un aroma parecido al de un perfume de diseñador, y lo indicamos en su ficha. Son perfumes originales de su propia marca, no el perfume de diseñador.', 'Some Arabian-house fragrances smell similar to a designer perfume, and we note it on their page. They’re original perfumes from their own brand, not the designer perfume.')],
+    [tr('¿De dónde salen los precios de los originales?', 'Where do the original prices come from?'), tr('Son precios de lista del frasco original en tiendas oficiales de EE. UU. (Sephora, Ulta, Armani y Target) en diciembre de 2026. Son solo una referencia y pueden cambiar.', 'They’re list prices for the original bottle at official US retailers (Sephora, Ulta, Armani and Target) in December 2026. They’re a reference only and may change.')],
+    [tr('¿Cómo pago?', 'How do I pay?'), tr('Con Yappy, efectivo o transferencia bancaria.', 'With Yappy, cash or bank transfer.')],
+    [tr('¿El envío está incluido?', 'Is shipping included?'), tr('No. El precio de los decants no incluye el envío. Puedes retirar tu pedido o pedir entrega en Panamá; el envío se paga aparte y te confirmamos el costo según tu zona.', 'No. Decant prices don’t include shipping. You can pick up your order or request delivery in Panama; shipping is paid separately and we’ll confirm the cost based on your area.')]
+  ];
+}
+function faqList() {
+  return FAQ().map(function (f, i) {
+    var open = i === S.faq;
+    return '<div style="border-bottom:1px solid #ddd6ca"><button type="button" class="faq-q" data-act="faq" data-v="' + i + '" aria-expanded="' + open + '"><span>' + f[0] + '</span>' +
+      '<span class="pm" aria-hidden="true" style="transform:rotate(' + (open ? 45 : 0) + 'deg)">+</span></button>' + (open ? '<p class="faq-a up">' + f[1] + '</p>' : '') + '</div>';
+  }).join('');
+}
+function pedir() {
+  var steps = [['01', tr('Elige', 'Choose'), tr('Explora el catálogo o haz el test de perfil olfativo.', 'Browse the catalog or take the scent profile quiz.')],
+    ['02', tr('Escríbenos', 'Message us'), tr('Mándanos tu pedido por DM a @scentive.pty o por WhatsApp al +507 6475-7253.', 'Send us your order by DM at @scentive.pty or on WhatsApp at +507 6475-7253.')],
+    ['03', tr('Paga', 'Pay'), tr('Te confirmamos el total y pagas con Yappy, efectivo o transferencia bancaria.', 'We confirm the total and you pay with Yappy, cash or bank transfer.')],
+    ['04', tr('Recibe', 'Receive'), tr('Retiras o te lo enviamos. El envío no está incluido: se paga aparte según tu zona.', 'Pick it up or we deliver it. Shipping isn’t included: it’s paid separately depending on your area.')]];
+  var icn = function (path) { return '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.3">' + path + '</svg>'; };
+  return '<section class="wrap" style="padding-top:72px;padding-bottom:96px">' +
+    '<div class="up head-row" style="margin-bottom:72px"><div><p class="eyebrow" style="margin-bottom:16px">' + tr('Pedidos', 'Orders') + '</p><h1 style="font-size:clamp(56px,7vw,96px);line-height:.95">' + tr('Cómo pedir', 'How to order') + '</h1></div>' +
+    '<p class="muted" style="max-width:380px;font-size:16px;line-height:1.7">' + tr('Sin cuentas ni formularios. Eliges, nos escribes y lo coordinamos contigo.', 'No accounts or forms. You choose, message us and we sort it out with you.') + '</p></div>' +
+    '<div aria-hidden="true" style="height:1px;background:#ddd6ca;margin-bottom:40px"><div style="height:1px;background:#121212;transform-origin:left;animation:grow 1.6s cubic-bezier(.2,.7,.2,1) .3s both"></div></div>' +
+    '<div class="steps" style="gap:40px">' + steps.map(function (s, i) {
+      return '<div class="up" style="animation-delay:' + (0.2 + i * 0.12) + 's;display:flex;flex-direction:column;gap:14px"><span class="serif" style="font-size:56px;line-height:1">' + s[0] + '</span>' +
+        '<h2 style="font-weight:400;font-size:30px">' + s[1] + '</h2><p class="muted" style="font-size:15px;line-height:1.7">' + s[2] + '</p></div>';
+    }).join('') + '</div></section>' +
+    '<section style="border-top:1px solid #ddd6ca"><div class="wrap sec" style="display:flex;flex-wrap:wrap;gap:48px 80px">' +
+      '<div style="flex:1 1 300px;min-width:0"><p class="eyebrow" style="margin-bottom:16px">' + tr('Preguntas', 'Questions') + '</p><h2 style="font-size:clamp(40px,5vw,64px);line-height:1">' + tr('Lo que siempre nos preguntan', 'What people always ask us') + '</h2></div>' +
+      '<div id="faq" style="flex:2 1 520px;min-width:0;border-top:1px solid #121212">' + faqList() + '</div></div></section>' +
+    '<section style="padding:0 24px 120px"><div style="max-width:1192px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">' +
+      '<a class="contact lift"' + ext(IG) + '>' + icn('<rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#121212"></circle>') +
+        '<span class="label">Instagram</span><span class="serif" style="font-size:30px">@scentive.pty</span></a>' +
+      '<a class="contact lift"' + ext('https://wa.me/' + WA_NUM) + '>' + icn('<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path>') +
+        '<span class="label">WhatsApp</span><span class="serif" style="font-size:30px">+507 6475-7253</span></a>' +
+      '<div class="contact">' + icn('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle>') +
+        '<span class="label">' + tr('Zona', 'Area') + '</span><span class="serif" style="font-size:30px">' + tr('Ciudad de Panamá · Panamá Oeste', 'Panama City · Panamá Oeste') + '</span></div>' +
+    '</div></section>';
+}
+
+/* ---------- router ---------- */
+function titles(page) { return { inicio: tr('Scentive · Decants de perfume en Panamá', 'Scentive · Perfume decants in Panama'), catalogo: tr('Catálogo · Scentive', 'Catalog · Scentive'), perfil: tr('Perfil olfativo · Scentive', 'Scent profile · Scentive'), pedir: tr('Cómo pedir · Scentive', 'How to order · Scentive') }[page]; }
+function render(keepScroll) {
+  var r = route(), html;
+  document.documentElement.lang = L;
+  if (!keepScroll) S.trio = shuffle(DEC).slice(0, 3);
+  if (r.page === 'catalogo') html = catalog();
+  else if (r.page === 'perfume') { var p = byId(r.arg); html = product(r.arg); document.title = p ? p.name + ' · Scentive' : titles('catalogo'); }
+  else if (r.page === 'perfil') html = quiz();
+  else if (r.page === 'pedir') html = pedir();
+  else { r.page = 'inicio'; html = home(); }
+  if (r.page !== 'perfume') document.title = titles(r.page);
+  var header = $('header');
+  header.className = 'site-header' + (r.page === 'inicio' ? ' dark' : '');
+  header.innerHTML = nav(r.page);
+  $('app').innerHTML = html;
+  $('footer').innerHTML = footer();
+  renderCart();
+  if (!keepScroll) window.scrollTo(0, 0);
+  if (!keepScroll && r.page === 'pedir' && r.arg === 'faq') setTimeout(function () { var f = $('faq'); if (f) window.scrollTo({ top: f.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); }, 80);
+}
+window.addEventListener('hashchange', function () {
+  var r = route();
+  if (r.page === 'perfume') { S.color = null; S.qty = 1; S.added = false; }
+  if (r.page === 'perfil') S.q = { step: 0 };
+  render();
+});
+document.addEventListener('click', function (e) {
+  var n = e.target.closest('[data-nav]');
+  if (n && n.getAttribute('href') === (location.hash || '#/')) {
+    e.preventDefault();
+    if (n.getAttribute('data-nav') === 'perfil') S.q = { step: 0 };
+    render();
+    return;
+  }
+  var el = e.target.closest('[data-act]');
+  if (!el) return;
+  var a = el.getAttribute('data-act'), v = el.getAttribute('data-v');
+  switch (a) {
+    case 'lang': if (v !== L) { L = v; try { localStorage.setItem('scentive-lang', L); } catch (x) {} render(true); } break;
+    case 'finish': setFinish(Number(v)); break;
+    case 'gen': S.gen = v; updCatalog(); break;
+    case 'fam': S.fam = v; updCatalog(); break;
+    case 'resetf': S.gen = 'todos'; S.fam = 'Todas'; updCatalog(); break;
+    case 'sort': S.sort = v; updCatalog(); break;
+    case 'color': S.color = Number(v); S.added = false; updProduct(); break;
+    case 'inc': S.qty = Math.min(S.qty + 1, 20); S.added = false; updProduct(); break;
+    case 'dec': S.qty = Math.max(S.qty - 1, 1); S.added = false; updProduct(); break;
+    case 'add': addToCart(); break;
+    case 'clear': S.cart = {}; S.copied = false; save(); renderCart(); break;
+    case 'copy': copyMsg(); break;
+    case 'faq': S.faq = S.faq === Number(v) ? -1 : Number(v); $('faq').innerHTML = faqList(); break;
+    case 'qstart': S.q = { step: 1 }; updQuiz(); break;
+    case 'qpick': S.q[el.getAttribute('data-k')] = v; S.q.step += 1; updQuiz(); break;
+    case 'qback': S.q.step = Math.max(1, S.q.step - 1); updQuiz(); break;
+    case 'qreset': S.q = { step: 0 }; updQuiz(); break;
+  }
+});
+render();
+})();
+</script>
+</body>
+</html>
