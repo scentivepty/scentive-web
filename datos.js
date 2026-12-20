@@ -1,6 +1,7 @@
 /* Generado desde el panel de administración de Scentive. No editar a mano. */
 window.SCENTIVE_DATOS = {
- "actualizado": "2026-12-20T20:59:00Z",
+ "actualizado": "2026-12-20T21:31:11Z",
+ "tema": "navidad",
  "perfumes": {
   "asad-bourbon": {
    "enVenta": false,
