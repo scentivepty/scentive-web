@@ -1,13 +1,13 @@
 /* Generado desde el panel de administración de Scentive. No editar a mano. */
 window.SCENTIVE_DATOS = {
- "actualizado": "2026-12-20T20:49:49Z",
+ "actualizado": "2026-12-20T20:56:19Z",
  "perfumes": {
   "asad-bourbon": {
    "enVenta": false,
    "precio": 5
   },
   "bad-boy-cobalt": {
-   "enVenta": true,
+   "enVenta": false,
    "precio": 8
   },
   "burj-dubai": {
