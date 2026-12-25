@@ -5,7 +5,7 @@ Usage: python3 -I scripts/build_datos.py <input> <out datos.js>
 collection (one JSON document per line). Only enVenta and the 5 ml precio are taken,
 for perfume ids the website knows."""
 import json, sys, datetime, os, re
-KNOWN = ['bad-boy-cobalt', 'burj-dubai', 'asad-bourbon', 'yara', 'the-kingdom', 'mega-odyssey', 'million-gold-elixir', 'hawas-malibu', 'legend-red', 'suqraat']
+KNOWN = ['afnan-9pm', 'bad-boy-cobalt', 'burj-dubai', 'asad-bourbon', 'yara', 'the-kingdom', 'mega-odyssey', 'million-gold-elixir', 'hawas-malibu', 'legend-red', 'suqraat']
 
 def entry(d):
     e = {'enVenta': d.get('enVenta') is not False}
